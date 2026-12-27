@@ -22,6 +22,7 @@ type WindowsFilter struct {
 
 	path          string
 	automaticPath string
+	appliedPath   string
 	configErr     error
 	automatic     bool
 	allowed       []string
@@ -58,11 +59,12 @@ func OpenWindowsFilter() *WindowsFilter {
 	dir := filepath.Join(root, "StatHub")
 	filter.path = filepath.Join(dir, "dns-allowlist.txt")
 	filter.automaticPath = filepath.Join(dir, "dns-automatic.txt")
+	filter.appliedPath = filepath.Join(dir, "dns-applied.json")
 	filter.allowed, filter.loadErr = readAllowlist(filter.path)
 	saved, err := os.ReadFile(filter.automaticPath)
 	switch {
 	case errors.Is(err, os.ErrNotExist):
-		filter.automatic = true
+		// Changing the DNS of the PC waits until its owner turns filtering on.
 	case err == nil:
 		filter.automatic, err = strconv.ParseBool(strings.TrimSpace(string(saved)))
 		if err != nil {
@@ -154,6 +156,7 @@ func (f *WindowsFilter) State() WindowsState {
 // WatchAutomatic retries when the network is still coming up. A refused
 // elevation or other setup error waits for an explicit retry in the dialog.
 func (f *WindowsFilter) WatchAutomatic(ctx context.Context, owner uintptr) {
+	f.recoverStale(ctx, owner, inspectDNS, restoreDNS)
 	ticker := time.NewTicker(15 * time.Second)
 	defer ticker.Stop()
 	for ctx.Err() == nil {
@@ -232,8 +235,14 @@ func (f *WindowsFilter) activate(ctx context.Context, owner uintptr, allowed []s
 	if err != nil {
 		return fmt.Errorf("open local DNS port 53: %w", err)
 	}
+	// Written first, so that a next start knows of DNS that was never put back.
+	if err := f.rememberDNS(plan.entries); err != nil {
+		listener.close()
+		return fmt.Errorf("save the previous DNS settings: %w", err)
+	}
 	worker, err := launchGuard(owner, plan)
 	if err != nil {
+		f.forgetDNS()
 		listener.close()
 		return err
 	}
@@ -243,6 +252,9 @@ func (f *WindowsFilter) activate(ctx context.Context, owner uintptr, allowed []s
 	f.mu.Unlock()
 	if err := worker.awaitReady(); err != nil {
 		restoreErr := worker.restore()
+		if restoreErr == nil {
+			f.forgetDNS()
+		}
 		if restoreErr == nil || errors.Is(restoreErr, errGuardBusy) ||
 			errors.Is(restoreErr, errPending) || errors.Is(restoreErr, errApply) {
 			f.closeListener()
@@ -292,6 +304,7 @@ func (f *WindowsFilter) stop(owner uintptr, quitting bool) error {
 		restoreErr = recoverDNS(owner)
 	}
 	if restoreErr == nil {
+		f.forgetDNS()
 		f.closeListener()
 	}
 	f.mu.Lock()
@@ -322,7 +335,9 @@ func (f *WindowsFilter) Close() {
 	worker := f.guard
 	f.mu.Unlock()
 	if worker != nil {
-		_ = worker.restore()
+		if worker.restore() == nil {
+			f.forgetDNS()
+		}
 		f.closeListener()
 	}
 }

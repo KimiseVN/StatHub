@@ -82,7 +82,9 @@ function Restore-DNS($entries) {
 }
 
 function Remove-RecoveryTask {
-    Unregister-ScheduledTask -TaskName $taskName -Confirm:$false
+    if (Get-ScheduledTask -TaskName $taskName -ErrorAction SilentlyContinue) {
+        Unregister-ScheduledTask -TaskName $taskName -Confirm:$false
+    }
 }
 
 function Invoke-Guard {

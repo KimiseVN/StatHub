@@ -128,11 +128,24 @@ func launchGuard(owner uintptr, plan dnsPlan) (*guard, error) {
 	if err != nil {
 		return nil, err
 	}
-	planInit := "$plan=@(ConvertFrom-Json -InputObject ([Text.Encoding]::UTF8.GetString([Convert]::FromBase64String('" +
-		base64.StdEncoding.EncodeToString(snapshot) + "'))))\n"
+	planInit := planScript(snapshot)
 	rollback := commandArguments("$mode='restore'\n" + planInit + settingsScript)
 	script := "$mode='guard'\n$restoreArguments='" + strings.ReplaceAll(rollback, "'", "''") + "'\n" + planInit + settingsScript
 	return launchNetworkGuard(owner, "DNS", script)
+}
+
+func planScript(snapshot []byte) string {
+	return "$plan=@(ConvertFrom-Json -InputObject ([Text.Encoding]::UTF8.GetString([Convert]::FromBase64String('" +
+		base64.StdEncoding.EncodeToString(snapshot) + "'))))\n"
+}
+
+// restoreDNS puts the saved settings back, after Windows asked for permission.
+func restoreDNS(owner uintptr, entries []adapterDNS) error {
+	snapshot, err := json.Marshal(entries)
+	if err != nil {
+		return err
+	}
+	return runElevated(owner, "$mode='restore'\n"+planScript(snapshot)+settingsScript)
 }
 
 func launchNetworkGuard(owner uintptr, scope, script string) (*guard, error) {
@@ -249,7 +262,11 @@ func guardResult(process windows.Handle) error {
 }
 
 func recoverDNS(owner uintptr) error {
-	handle, err := elevatedPowerShell(owner, commandArguments("$mode='recover'\n"+settingsScript))
+	return runElevated(owner, "$mode='recover'\n"+settingsScript)
+}
+
+func runElevated(owner uintptr, script string) error {
+	handle, err := elevatedPowerShell(owner, commandArguments(script))
 	if err != nil {
 		return err
 	}

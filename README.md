@@ -232,9 +232,9 @@ A blue border and a bar with **Stop** stay on the PC screen while a phone is vie
 
 ## Block ads on Windows
 
-StatHub includes a DNS filter for known advertising domains. **It starts by default** when StatHub opens and a network is available, and Windows may ask for permission to change DNS.
+StatHub includes a DNS filter for known advertising domains. **It is off until you turn it on.** Once on, it also starts with StatHub, and Windows may ask for permission to change DNS.
 
-Go to **Settings → Ad filtering → DNS ad blocking** to turn it off, pause it for 15 minutes or allow specific domains. Turning it off restores your previous DNS settings.
+Go to **Settings → Ad filtering → DNS ad blocking** to turn it off, pause it for 15 minutes or allow specific domains. Turning it off restores your previous DNS settings. If StatHub was stopped before it could do that, it restores them the next time it starts.
 
 From the same section you can also:
 
