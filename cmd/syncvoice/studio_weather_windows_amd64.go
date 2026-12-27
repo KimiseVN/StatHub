@@ -24,7 +24,7 @@ type studioWeatherSearch struct {
 
 func weatherPlacePath() string {
 	if dir, err := os.UserConfigDir(); err == nil {
-		return filepath.Join(dir, "SyncVoice", "weather-place.json")
+		return filepath.Join(dir, "StatHub", "weather-place.json")
 	}
 	return ""
 }

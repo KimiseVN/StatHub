@@ -51,7 +51,7 @@ jobs:
       - run: node internal/receiver/web/quickedit.test.mjs
       - run: pwsh -File scripts/build.ps1 -Version v0.0.0-ci
         if: runner.os == 'Windows'
-      - run: govulncheck -mode=binary ./dist/v0.0.0-ci/StatHop.exe
+      - run: govulncheck -mode=binary ./dist/v0.0.0-ci/StatHub.exe
         if: runner.os == 'Windows'
 
   release:
@@ -67,7 +67,7 @@ jobs:
       # Without a key, people who install this version could never use Update now.
       - run: |
           if (-not (Select-String -LiteralPath internal/updates/release-keys.txt -Pattern '^[A-Za-z0-9+/]{43}=\s*$' -Quiet)) {
-            throw 'Run "go run ./cmd/stathop-release key" and commit internal/updates/release-keys.txt first.'
+            throw 'Run "go run ./cmd/stathub-release key" and commit internal/updates/release-keys.txt first.'
           }
       - uses: actions/setup-go@v7.1.0
         with:
@@ -80,10 +80,10 @@ jobs:
           $assets = foreach ($target in $targets) {
             ./scripts/build.ps1 -Version $env:GITHUB_REF_NAME -Target $target | Out-Host
             if ($target -eq 'windows-x64') {
-              govulncheck -mode=binary "dist/$env:GITHUB_REF_NAME/StatHop.exe" | Out-Host
+              govulncheck -mode=binary "dist/$env:GITHUB_REF_NAME/StatHub.exe" | Out-Host
               if ($LASTEXITCODE -ne 0) { throw 'Windows binary vulnerability check failed' }
             }
-            $archive = "dist/StatHop-$env:GITHUB_REF_NAME-$target.zip"
+            $archive = "dist/StatHub-$env:GITHUB_REF_NAME-$target.zip"
             $archive
             "$archive.sha256"
           }

@@ -24,7 +24,7 @@ func siteTLSPath() (string, error) {
 	if err != nil {
 		return "", err
 	}
-	return filepath.Join(root, "SyncVoice", "https-site.json"), nil
+	return filepath.Join(root, "StatHub", "https-site.json"), nil
 }
 
 func ReadSiteTLS() (SiteTLS, error) {

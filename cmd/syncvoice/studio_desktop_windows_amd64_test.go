@@ -48,7 +48,7 @@ func TestStudioKeepsConnectionOnPC(t *testing.T) {
 	d := desktop{}
 	d.studio.owner = &d
 	d.dashboard.overview.vps.settings = overviewVPSSettings{Enabled: true, Connection: overview.VPSConnection{SSHHost: "private-alias", SSHPort: 2122}}
-	for _, page := range []string{"devices", "sources", "remote", "inbox", "alerts", "layout", "settings"} {
+	for _, page := range []string{"devices", "sources", "remote", "inbox", "alerts", "layout", "settings", "reader"} {
 		d.studio.page = page
 		var state studioState
 		d.studio.desktopState(&state)

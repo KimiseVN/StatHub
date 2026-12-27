@@ -98,7 +98,7 @@ func (id lanIdentity) certificate(ip netip.Addr, now time.Time) (tls.Certificate
 		return tls.Certificate{}, err
 	}
 	if !key.PublicKey.Equal(leaf.PublicKey) {
-		return tls.Certificate{}, errors.New("StatHop HTTPS key mismatch")
+		return tls.Certificate{}, errors.New("StatHub HTTPS key mismatch")
 	}
 	return tls.Certificate{Certificate: [][]byte{id.Leaf}, PrivateKey: key, Leaf: leaf}, nil
 }
@@ -110,7 +110,7 @@ func loadLANIdentity(ip netip.Addr) (tls.Certificate, []byte, error) {
 	if err != nil {
 		return tls.Certificate{}, nil, err
 	}
-	dir = filepath.Join(dir, "SyncVoice", "https")
+	dir = filepath.Join(dir, "StatHub", "https")
 	if err := os.MkdirAll(dir, 0700); err != nil {
 		return tls.Certificate{}, nil, err
 	}

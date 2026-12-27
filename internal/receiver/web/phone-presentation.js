@@ -8,16 +8,16 @@ const phonePresentationWords = {
     "Turn the phone sideways and tap Enter fullscreen if the browser requires it. Turn it upright to show the address bar again.",
   ],
   phoneFullscreenSafari: [
-    "Trong Safari, mở menu trang và chọn Ẩn thanh công cụ nếu có. Để mở StatHop luôn ẩn thanh địa chỉ, chọn Chia sẻ → Thêm vào MH chính, bật Mở dưới dạng ứng dụng web nếu xuất hiện, rồi mở StatHop từ biểu tượng vừa thêm.",
-    "In Safari, open the page menu and choose Hide Toolbar if offered. To open StatHop without the address bar every time, choose Share → Add to Home Screen, turn on Open as Web App if shown, then open the new StatHop icon.",
+    "Trong Safari, mở menu trang và chọn Ẩn thanh công cụ nếu có. Để mở StatHub luôn ẩn thanh địa chỉ, chọn Chia sẻ → Thêm vào MH chính, bật Mở dưới dạng ứng dụng web nếu xuất hiện, rồi mở StatHub từ biểu tượng vừa thêm.",
+    "In Safari, open the page menu and choose Hide Toolbar if offered. To open StatHub without the address bar every time, choose Share → Add to Home Screen, turn on Open as Web App if shown, then open the new StatHub icon.",
   ],
   phoneFullscreenUnavailable: [
-    "Trình duyệt này chưa bật toàn màn hình cho StatHop. Mở menu trình duyệt và chọn Cài đặt ứng dụng hoặc Thêm vào màn hình chính nếu có.",
+    "Trình duyệt này chưa bật toàn màn hình cho StatHub. Mở menu trình duyệt và chọn Cài đặt ứng dụng hoặc Thêm vào màn hình chính nếu có.",
     "Fullscreen is unavailable in this browser. Open the browser menu and choose Install app or Add to Home Screen if offered.",
   ],
   phoneFullscreenApp: [
-    "Bạn đang mở StatHop từ màn hình chính. Xoay dọc để lấy địa chỉ mở trong trình duyệt.",
-    "StatHop is open from the Home Screen. Turn the phone upright to get the address for opening in a browser.",
+    "Bạn đang mở StatHub từ màn hình chính. Xoay dọc để lấy địa chỉ mở trong trình duyệt.",
+    "StatHub is open from the Home Screen. Turn the phone upright to get the address for opening in a browser.",
   ],
   phoneBrowserHelp: [
     "Sao chép địa chỉ rồi mở trong Safari hoặc Chrome để dùng thanh địa chỉ.",
@@ -25,8 +25,14 @@ const phonePresentationWords = {
   ],
   appPairLabel: ["Liên kết ghép đôi", "Pairing link"],
   appPairHelp: [
-    "Ứng dụng màn hình chính cần ghép đôi một lần riêng với Safari. Tạo QR mới trên PC, dùng Camera sao chép liên kết (đừng mở), rồi dán ngay tại đây.",
-    "Pair the Home Screen app once, separately from Safari. Create a new QR code on the PC, copy its link with Camera without opening it, then paste it here.",
+    "Ứng dụng màn hình chính cần ghép đôi một lần riêng với trình duyệt. Tạo QR mới trên PC, rồi bấm Quét mã QR và chụp mã đó, hoặc dán liên kết vào đây.",
+    "Pair the Home Screen app once, separately from the browser. Create a new QR code on the PC, then tap Scan QR code and photograph it, or paste its link here.",
+  ],
+  appPairScan: ["Quét mã QR", "Scan QR code"],
+  appPairReading: ["Đang đọc mã QR…", "Reading the QR code…"],
+  appPairNoCode: [
+    "Chưa đọc được mã QR trong ảnh. Chụp lại: giữ máy thẳng, để mã nằm trọn và chiếm gần hết khung hình.",
+    "No QR code could be read in the photo. Try again: hold the phone straight and let the whole code fill most of the picture.",
   ],
   appPairCurrent: ["Địa chỉ biểu tượng đang mở:", "Address opened by this icon:"],
   appPairDifferentAddress: [
@@ -43,8 +49,8 @@ const phonePresentationWords = {
   ],
   appPairConnect: ["Kết nối", "Connect"],
   appPairInvalid: [
-    "Dán đầy đủ liên kết ghép đôi của máy tính đang mở StatHop trên điện thoại này.",
-    "Paste the full pairing link for the StatHop computer open on this phone.",
+    "Dán đầy đủ liên kết ghép đôi của máy tính đang mở StatHub trên điện thoại này.",
+    "Paste the full pairing link for the StatHub computer open on this phone.",
   ],
 };
 

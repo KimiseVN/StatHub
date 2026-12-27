@@ -21,7 +21,7 @@ type overviewHostSettings struct {
 
 func overviewHostPath() string {
 	if dir, err := os.UserConfigDir(); err == nil {
-		return filepath.Join(dir, "SyncVoice", "overview-host.json")
+		return filepath.Join(dir, "StatHub", "overview-host.json")
 	}
 	return ""
 }

@@ -79,6 +79,17 @@ func ReadPhoneSensors(ctx context.Context) PhoneSensors {
 	userConfig, _ := os.UserConfigDir()
 	programFiles, _ := windows.KnownFolderPath(windows.FOLDERID_ProgramFiles, windows.KF_FLAG_DONT_VERIFY)
 	out := applyPhoneSensorSnapshots(readWMIPhoneSensors(ctx), userConfig, programFiles, time.Now())
+	if ctx.Err() == nil && (out.GPU == nil || out.GPUTemperature == nil) {
+		nvidia := readNvidiaPhoneSensors(ctx)
+		if out.GPU == nil && nvidia.GPU != nil {
+			out.GPU, out.GPUMemory, out.GPUReader = nvidia.GPU, nvidia.GPUMemory, "nvidia"
+		}
+		out.GPUTemperature = nvidia.GPUTemperature
+		if out.Temperature == nil && nvidia.GPUTemperature != nil {
+			out.Temperature, out.TemperatureSource = nvidia.GPUTemperature, "gpu"
+			out.TemperatureReader, out.TemperatureAt = "nvidia", time.Now()
+		}
+	}
 	if ctx.Err() == nil && (out.GPU == nil || out.Temperature == nil || out.FanRPM == nil) {
 		amd := readAMDPhoneSensors()
 		if out.GPU == nil {
@@ -86,6 +97,9 @@ func ReadPhoneSensors(ctx context.Context) PhoneSensors {
 			if out.GPU != nil {
 				out.GPUReader = "amd"
 			}
+		}
+		if out.GPUTemperature == nil {
+			out.GPUTemperature = amd.Temperature
 		}
 		if out.Temperature == nil && amd.Temperature != nil {
 			out.Temperature, out.TemperatureSource = amd.Temperature, "gpu"
@@ -102,7 +116,7 @@ func ReadPhoneSensors(ctx context.Context) PhoneSensors {
 
 func applyPhoneSensorSnapshots(out PhoneSensors, userConfig, programFiles string, now time.Time) PhoneSensors {
 	for _, location := range []struct{ root, folder, reader string }{
-		{userConfig, "SyncVoice", "file"},
+		{userConfig, "StatHub", "file"},
 		{programFiles, "SyncVoice Hardware Monitor", "hardware-monitor"},
 	} {
 		if location.root == "" {
@@ -232,5 +246,5 @@ func PhoneAIPath() string {
 	if err != nil {
 		return ""
 	}
-	return filepath.Join(dir, "SyncVoice", "phone-ai-usage.json")
+	return filepath.Join(dir, "StatHub", "phone-ai-usage.json")
 }

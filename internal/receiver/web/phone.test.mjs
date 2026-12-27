@@ -1522,7 +1522,7 @@ test("unsupported features keep their tabs with localized explanations", async (
   assert.equal(phone.labels.tabText.textContent, "Text");
   assert.equal(phone.labels.tabImages.textContent, "Files");
   assert.equal(phone.labels.tabMouse.textContent, "Mouse");
-  assert.equal(phone["phone-tabs"]["aria-label"], "StatHop features");
+  assert.equal(phone["phone-tabs"]["aria-label"], "StatHub features");
   assert.match(phone["mouse-unavailable"].textContent, /requires a Windows computer/);
   phone["settings-close"].dispatch("click");
   phone["tab-images"].dispatch("click");
@@ -3368,7 +3368,7 @@ test("a phone that cannot use the PC's name pairs at the IP address", async () =
   for (const [atName, about] of [
     [() => { throw new Error("name not resolved"); }, "Android 11 and older"],
     [() => response({ name: addresses.name, direct: "http://192.168.1.77:32145" }), "another PC answers"],
-    [() => response(null), "a page that is not StatHop"],
+    [() => response(null), "a page that is not StatHub"],
   ]) {
     const code = "N".repeat(22), pairs = [], moved = [];
     const phone = loadPhone((path, request) => {
@@ -3444,7 +3444,7 @@ test("Home Screen can retry a copied QR after a lost response without replacing 
   assert.equal(attempts[0].token, attempts[1].token);
   assert.equal(phone["app-pair"].hidden, true);
   assert.equal(phone["app-pair-link"].value, "");
-  assert.match(phone["remembered-hint"].textContent, /biểu tượng StatHop/);
+  assert.match(phone["remembered-hint"].textContent, /biểu tượng StatHub/);
 });
 
 test("Home Screen distinguishes a changed address and a used QR without hiding the form", async () => {

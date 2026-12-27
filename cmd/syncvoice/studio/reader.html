@@ -1,0 +1,54 @@
+<main data-page="reader" hidden="" style="flex: 999 1 560px; min-width: 0px; padding: 24px 28px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px;">
+<header style="display:flex; flex-wrap:wrap; align-items:flex-end; gap:16px;">
+<div style="flex:1 1 320px; min-width:0">
+<h1 style="margin: 0px; font-size: 24px; font-weight: 700; letter-spacing: -0.01em;">Máy đọc sách</h1>
+<p style="margin: 4px 0px 0px; font-size: 13px; color: rgb(154, 162, 173);">Kéo thả widget để xếp màn hình. Thay đổi được lưu ngay và máy đọc sách đổi theo trong khoảng một phút.</p>
+</div>
+<div style="display:flex; gap:8px">
+<button class="btn" id="reader-undo" disabled>Hoàn tác</button>
+<button class="btn" id="reader-reset">Khôi phục bố cục mặc định</button>
+</div>
+</header>
+<p id="reader-none" class="lbl" hidden>Chưa cài máy đọc sách. Cắm máy vào PC rồi chạy script cài đặt.</p>
+<div id="reader-editor" hidden>
+<div class="reader-bar">
+<div class="seg" role="group" aria-label="Trang"><button data-reader-page="0">Trang 1</button><button data-reader-page="1">Trang 2</button><button data-reader-page="2">Trang 3</button></div>
+<label class="row">Cỡ chữ <select class="in" id="reader-size"><option value="small">Nhỏ</option><option value="medium">Vừa</option><option value="large">Lớn</option></select></label>
+<span id="reader-status" class="lbl" role="status"></span>
+</div>
+<div class="reader-columns">
+<aside aria-label="Thư viện widget" class="card reader-library">
+<strong>Thư viện widget</strong>
+<input aria-label="Tìm widget" class="in" id="reader-search" placeholder="Tìm widget…" type="search">
+<div id="reader-list"></div>
+</aside>
+<section aria-label="Xem trước máy đọc sách" class="reader-device">
+<div id="reader-screen">
+<div class="reader-clock"><b>10:30</b><span>Đồng hồ · Pin · Đóng</span></div>
+<div id="reader-grid"></div>
+</div>
+<p class="lbl">Kéo để di chuyển · Nắm góc để đổi kích thước · <kbd>Delete</kbd> ẩn widget · <kbd>Ctrl Z</kbd> hoàn tác</p>
+</section>
+<aside aria-label="Thuộc tính widget" class="card reader-inspector">
+<h2 id="reader-title">Widget</h2>
+<button class="btn" id="reader-toggle">Ẩn widget</button>
+<label class="fl">Trang<select class="in" id="reader-widget-page"><option value="0">Trang 1</option><option value="1">Trang 2</option><option value="2">Trang 3</option></select></label>
+<form id="reader-place">
+<label class="fl">Cột<input name="x" class="in" type="number" min="1" max="5" required></label>
+<label class="fl">Hàng<input name="y" class="in" type="number" min="1" max="11" required></label>
+<label class="fl">Rộng<input name="w" class="in" type="number" min="2" max="6" required></label>
+<label class="fl">Cao<input name="h" class="in" type="number" min="2" max="12" required></label>
+<button class="btn" type="submit">Đổi vị trí hoặc kích thước</button>
+</form>
+<label class="fl">Cỡ chữ của widget<select class="in" id="reader-widget-size"><option value="">Theo màn hình</option><option value="small">Nhỏ</option><option value="medium">Vừa</option><option value="large">Lớn</option></select></label>
+<div data-reader-options="ai">
+<label class="fl">Hạn mức hiển thị dạng<select class="in" id="reader-ai-style"><option value="bar">Thanh</option><option value="ring">Vòng tròn</option></select></label>
+<div class="sec">Nhà cung cấp</div><div data-reader-checks="hideAI"></div>
+<div class="sec">Chỉ số hiển thị</div><div data-reader-checks="hideStats"></div>
+</div>
+<div data-reader-options="computer"><div class="sec">Chỉ số hiển thị</div><div data-reader-checks="hideComputer"></div></div>
+<div data-reader-options="weather"><div class="sec">Chỉ số hiển thị</div><div data-reader-checks="hideWeather"></div></div>
+</aside>
+</div>
+</div>
+</main>

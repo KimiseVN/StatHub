@@ -32,14 +32,14 @@ func TestStudioAssets(t *testing.T) {
 			t.Fatal(err)
 		}
 	}
-	for _, want := range []string{"StatHop", "Thiết bị", "data-act=\"pair\"", "data-page-link=\"layout\"", "data-stage=\"3\"", "data-page=\"inbox\"", "window.chrome", "nonce=\"testNonce\"", "data:font/woff2;base64,"} {
+	for _, want := range []string{"StatHub", "Thiết bị", "data-act=\"pair\"", "data-page-link=\"layout\"", "data-stage=\"3\"", "data-page=\"inbox\"", "window.chrome", "nonce=\"testNonce\"", "data:font/woff2;base64,"} {
 		if !strings.Contains(page, want) {
 			t.Errorf("missing %q", want)
 		}
 	}
 	iconSource := `src="data:image/png;base64,` + base64.StdEncoding.EncodeToString(studioIconPNG) + `"`
 	if strings.Count(page, iconSource) != 2 {
-		t.Error("expected the StatHop icon in both desktop headers")
+		t.Error("expected the StatHub icon in both desktop headers")
 	}
 	for _, bad := range []string{"__CSS__", "__JS__", "__NONCE__", "__PAGES__", "__SETUP__", "__APP_ICON__", `data-act="classic"`, "Mở giao diện cũ", "482 913", "<sc-", "<dc-import", "Dash Studio", "http://", "https://", "sg-prod-01", "backup-eu", "1.4.2", "example.com", "planned -->", `title="Chưa hỗ trợ"`, ">Chưa hỗ trợ<"} {
 		if strings.Contains(page, bad) {
@@ -49,7 +49,7 @@ func TestStudioAssets(t *testing.T) {
 	if len(page) > 1500000 {
 		t.Error("embedded page too large for NavigateToString")
 	}
-	for _, key := range []string{"layout", "sources", "alerts", "remote", "inbox", "devices", "settings"} {
+	for _, key := range []string{"layout", "sources", "alerts", "remote", "inbox", "devices", "settings", "reader"} {
 		if !studioPageName(key) || strings.Count(page, "data-page=\""+key+"\"") != 1 || !strings.Contains(page, "data-page-link=\""+key+"\"") {
 			t.Errorf("incomplete or duplicated page %s", key)
 		}

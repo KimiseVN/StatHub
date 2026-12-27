@@ -25,7 +25,7 @@ type windowsMediaSettings struct {
 func openWindowsMediaSettings() *windowsMediaSettings {
 	path := ""
 	if config, err := os.UserConfigDir(); err == nil {
-		path = filepath.Join(config, "SyncVoice", "media-apps.json")
+		path = filepath.Join(config, "StatHub", "media-apps.json")
 	}
 	return loadWindowsMediaSettings(path)
 }

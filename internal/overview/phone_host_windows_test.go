@@ -48,7 +48,7 @@ func TestInstalledPhoneSensorReaderRestoresRPMAfterRestart(t *testing.T) {
 			t.Fatal(err)
 		}
 	}
-	write(filepath.Join(userConfig, "SyncVoice"), now.Add(-time.Hour), 400)
+	write(filepath.Join(userConfig, "StatHub"), now.Add(-time.Hour), 400)
 	sensors := applyPhoneSensorSnapshots(PhoneSensors{}, userConfig, programFiles, now)
 	if sensors.FanRPM != nil {
 		t.Fatal("stale RPM should not be shown")

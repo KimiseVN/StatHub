@@ -289,7 +289,7 @@ func windowsImageFolder() string {
 
 func (d *desktop) chooseImageFolder() {
 	if _, err := d.selectReceivingFolder(d.window); err != nil {
-		walk.MsgBox(d.window, "StatHop",
+		walk.MsgBox(d.window, "StatHub",
 			d.text("Không lưu được thư mục nhận tệp.", "Could not save the receiving folder."), walk.MsgBoxOK|walk.MsgBoxIconError)
 	}
 }

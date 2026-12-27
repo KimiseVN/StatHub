@@ -71,7 +71,7 @@ func openWithInvalidAllowlist(t *testing.T) *WindowsFilter {
 	t.Setenv("APPDATA", root)
 	// A bad saved allowlist lets tests observe an activation attempt before
 	// it can inspect or modify this machine's DNS configuration.
-	path := filepath.Join(root, "SyncVoice", "dns-allowlist.txt")
+	path := filepath.Join(root, "StatHub", "dns-allowlist.txt")
 	if err := saveDNSSetting(path, "https://example.com"); err != nil {
 		t.Fatal(err)
 	}
@@ -85,7 +85,7 @@ func openWithInvalidAllowlist(t *testing.T) *WindowsFilter {
 func TestUnreadableDNSPreferenceRequiresManualEnable(t *testing.T) {
 	root := t.TempDir()
 	t.Setenv("APPDATA", root)
-	path := filepath.Join(root, "SyncVoice", "dns-automatic.txt")
+	path := filepath.Join(root, "StatHub", "dns-automatic.txt")
 	if err := saveDNSSetting(path, "invalid"); err != nil {
 		t.Fatal(err)
 	}

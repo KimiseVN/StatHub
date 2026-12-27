@@ -68,7 +68,7 @@ func (a *desktopAlerts) load() {
 		a.problem = true
 		return
 	}
-	*a = loadDesktopAlerts(filepath.Join(dir, "SyncVoice", "alerts.json"))
+	*a = loadDesktopAlerts(filepath.Join(dir, "StatHub", "alerts.json"))
 }
 
 func loadDesktopAlerts(path string) desktopAlerts {

@@ -12,7 +12,7 @@ import (
 )
 
 func TestAgendaStoreSurvivesRestartAndDamage(t *testing.T) {
-	path := filepath.Join(t.TempDir(), "SyncVoice", "agenda.json")
+	path := filepath.Join(t.TempDir(), "StatHub", "agenda.json")
 	var s agendaStore
 	if s.change(overview.AgendaChange{Action: "lead", Minutes: 5}) == nil {
 		t.Fatal("a change before loading was accepted")

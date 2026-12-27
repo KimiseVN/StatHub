@@ -56,8 +56,8 @@ func detectLinuxKeyboard() linuxKeyboard {
 		path, err := exec.LookPath("xdotool")
 		if err != nil {
 			return linuxKeyboard{status: localui.KeyboardStatus{Message: locale.Text{
-				Vi: "Cài xdotool rồi mở lại StatHop trong phiên X11.",
-				En: "Install xdotool and reopen StatHop in your X11 desktop session.",
+				Vi: "Cài xdotool rồi mở lại StatHub trong phiên X11.",
+				En: "Install xdotool and reopen StatHub in your X11 desktop session.",
 			}}}
 		}
 		return linuxKeyboard{
@@ -69,8 +69,8 @@ func detectLinuxKeyboard() linuxKeyboard {
 		}
 	}
 	return linuxKeyboard{status: localui.KeyboardStatus{Message: locale.Text{
-		Vi: "Hãy mở StatHop từ Terminal trong phiên desktop Linux.",
-		En: "Open StatHop from a Terminal in your Linux desktop session.",
+		Vi: "Hãy mở StatHub từ Terminal trong phiên desktop Linux.",
+		En: "Open StatHub from a Terminal in your Linux desktop session.",
 	}}}
 }
 

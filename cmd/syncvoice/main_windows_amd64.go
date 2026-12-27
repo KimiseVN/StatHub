@@ -19,6 +19,7 @@ import (
 	"golang.org/x/sys/windows"
 
 	"syncvoice/internal/adblock"
+	"syncvoice/internal/appdata"
 	"syncvoice/internal/imagestore"
 	"syncvoice/internal/locale"
 	"syncvoice/internal/localnet"
@@ -36,7 +37,7 @@ func main() {
 		if launch.updated != "" {
 			os.Exit(1) // The old version waits for this and comes back.
 		}
-		walk.MsgBox(nil, "StatHop", err.Error(), walk.MsgBoxOK|walk.MsgBoxIconError)
+		walk.MsgBox(nil, "StatHub", err.Error(), walk.MsgBoxOK|walk.MsgBoxIconError)
 		return
 	}
 	if next != nil {
@@ -58,6 +59,8 @@ type desktop struct {
 	dnsFilter           *adblock.WindowsFilter
 	remembered          *receiver.RememberedPhones
 	rememberedError     error
+	ereaderKeyFile      string
+	ereaderSeen         ereaderSighting
 	rememberStartup     bool
 	stopAnnounce        context.CancelFunc
 	name                string
@@ -82,6 +85,7 @@ type desktop struct {
 	useLocalCertificate bool
 	nextLifetime        time.Duration
 	pairFilesOnly       bool
+	pairOutside         bool
 	newCodeButton       *walk.PushButton
 	networkChoice       *walk.ComboBox
 	outputChoice        *walk.ComboBox
@@ -115,10 +119,10 @@ type desktop struct {
 
 	ui      sync.Mutex
 	closing bool
-	next    *updates.Replacement // replaces StatHop after it closes
+	next    *updates.Replacement // replaces StatHub after it closes
 }
 
-// run returns a new version when StatHop closed to make room for it.
+// run returns a new version when StatHub closed to make room for it.
 func run(launch launchOptions) (*updates.Replacement, error) {
 	background := launch.background
 	mutex, err := windows.CreateMutex(nil, false, windows.StringToUTF16Ptr(`Local\SyncVoice`))
@@ -127,12 +131,16 @@ func run(launch launchOptions) (*updates.Replacement, error) {
 	}
 	if errors.Is(err, windows.ERROR_ALREADY_EXISTS) {
 		if !background && !reopenRunningInstance() {
-			walk.MsgBox(nil, "StatHop", "StatHop is already running. Open it from the system tray.\nStatHop đang chạy. Hãy mở từ khay hệ thống.", walk.MsgBoxOK|walk.MsgBoxIconInformation)
+			walk.MsgBox(nil, "StatHub", "StatHub is already running. Open it from the system tray.\nStatHub đang chạy. Hãy mở từ khay hệ thống.", walk.MsgBoxOK|walk.MsgBoxIconInformation)
 		}
 		return nil, nil
 	}
 	if err != nil {
 		return nil, err
+	}
+	// Only after the lock, so that no running copy still writes the settings.
+	if err := appdata.Migrate(); err != nil {
+		return nil, fmt.Errorf("copy the earlier settings: %w", err)
 	}
 
 	icon, err := walk.NewIconFromResourceId(2)
@@ -155,6 +163,7 @@ func run(launch launchOptions) (*updates.Replacement, error) {
 		dnsFilter:  adblock.OpenWindowsFilter(),
 		remembered: remembered, rememberedError: rememberedErr,
 		rememberStartup: remembered != nil && remembered.NeverPaired(),
+		ereaderKeyFile:  ereaderKeyPath(),
 	}
 	defer app.dnsFilter.Close()
 	app.restorePreferences(desktopPreferencesPath())
@@ -247,7 +256,7 @@ func (d *desktop) createWindow(icon *walk.Icon) error {
 	size := walk.Size{Width: 1220, Height: 686}
 	err := (declarative.MainWindow{
 		AssignTo:   &d.window,
-		Title:      "StatHop",
+		Title:      "StatHub",
 		Icon:       icon,
 		Visible:    false,
 		Size:       declarative.Size{Width: size.Width, Height: size.Height},
@@ -325,7 +334,7 @@ func (d *desktop) setupTray(icon *walk.Icon) error {
 	return nil
 }
 
-// quit undoes the network changes of the ad filter, then ends StatHop.
+// quit undoes the network changes of the ad filter, then ends StatHub.
 func (d *desktop) quit() { d.quitThen(nil) }
 
 func (d *desktop) quitThen(next *updates.Replacement) {
@@ -346,7 +355,7 @@ func (d *desktop) quitThen(next *updates.Replacement) {
 					next.Discard()
 					d.updateProblem(err)
 				}
-				walk.MsgBox(d.window, "StatHop", d.text("Chưa dọn xong cấu hình mạng của StatHop.\n", "StatHop could not finish cleaning up its network settings.\n")+err.Error(), walk.MsgBoxIconWarning)
+				walk.MsgBox(d.window, "StatHub", d.text("Chưa dọn xong cấu hình mạng của StatHub.\n", "StatHub could not finish cleaning up its network settings.\n")+err.Error(), walk.MsgBoxIconWarning)
 				return
 			}
 			d.next = next
@@ -388,9 +397,9 @@ func (d *desktop) updateTray() {
 	d.renderPairingArea(devices)
 	d.renderSettingsDetails()
 	if len(devices) > 0 {
-		d.tray.SetToolTip(fmt.Sprintf(d.text("StatHop · Thiết bị đã ghép đôi (%d)", "StatHop · Paired devices (%d)"), len(devices)))
+		d.tray.SetToolTip(fmt.Sprintf(d.text("StatHub · Thiết bị đã ghép đôi (%d)", "StatHub · Paired devices (%d)"), len(devices)))
 	} else {
-		d.tray.SetToolTip(d.text("StatHop · Ghép đôi điện thoại", "StatHop · Pair a phone"))
+		d.tray.SetToolTip(d.text("StatHub · Ghép đôi điện thoại", "StatHub · Pair a phone"))
 	}
 }
 
@@ -400,7 +409,7 @@ func (d *desktop) disconnect(server *receiver.Server, deviceID uint64) {
 	}
 	server.Disconnect(deviceID)
 	if !server.HasDevices() {
-		if !d.window.Visible() && !d.hasRememberedPhones() {
+		if !d.window.Visible() && !d.needsListener() {
 			d.closeServer()
 		} else if d.qr == nil {
 			d.reloadNetworks()
@@ -419,12 +428,15 @@ func (d *desktop) revokeAllPhones() {
 	} else if d.remembered != nil {
 		err = d.remembered.ForgetAll()
 	}
+	if forgotten := d.forgetEReader(); err == nil {
+		err = forgotten
+	}
 	d.phoneMic.stop()
 	d.clearQR()
 	d.logger().Warn("all devices revoked", "saved", err == nil)
 	if err != nil {
-		d.setStatus("Đã ngắt các điện thoại nhưng chưa xóa được danh sách ghi nhớ. Hãy thử lại trước khi thoát StatHop.",
-			"Phones were disconnected, but the remembered list could not be cleared. Try again before you quit StatHop.")
+		d.setStatus("Đã ngắt các điện thoại nhưng chưa xóa được danh sách ghi nhớ. Hãy thử lại trước khi thoát StatHub.",
+			"Phones were disconnected, but the remembered list could not be cleared. Try again before you quit StatHub.")
 	} else {
 		d.setStatus("Đã thu hồi mọi thiết bị. Tạo mã QR mới để ghép lại.", "All devices were revoked. Create a new QR code to pair again.")
 	}
@@ -563,11 +575,13 @@ func (d *desktop) showQR() {
 		return
 	}
 
+	d.listenOutside()
 	address, expires := d.server.NewPairingFor(d.pairingAccess(), d.nextLifetime)
 	if address == "" {
 		d.qrError()
 		return
 	}
+	address = d.outsidePairing(address)
 	qr, err := qrcode.New(address, qrcode.Medium)
 	if err != nil {
 		d.qrError()
@@ -688,7 +702,7 @@ func (d *desktop) cancelPairing() {
 	d.dashboard.qrExpired = false
 	if d.server != nil {
 		d.server.CancelPairing()
-		if !d.server.HasDevices() && !d.hasRememberedPhones() {
+		if !d.server.HasDevices() && !d.needsListener() {
 			d.closeServer()
 			return
 		}
@@ -715,7 +729,7 @@ func (d *desktop) closeServer() {
 }
 
 // disposeWindow lets a running layout finish first. Walk sends its result to a
-// channel that Dispose closes, which would end StatHop with a panic.
+// channel that Dispose closes, which would end StatHub with a panic.
 func disposeWindow(window *walk.MainWindow) {
 	window.SetSuspended(true)
 	time.Sleep(200 * time.Millisecond)

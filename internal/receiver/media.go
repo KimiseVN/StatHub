@@ -29,7 +29,7 @@ const (
 	MediaSystemCapture  MediaAction = "system_capture"
 	MediaSystemMute     MediaAction = "system_mute"
 	MediaSystemMic      MediaAction = "system_mic"
-	// Offered only while a shutdown requested in StatHop is counting down.
+	// Offered only while a shutdown requested in StatHub is counting down.
 	MediaSystemCancelShutdown MediaAction = "system_cancel_shutdown"
 )
 
@@ -399,7 +399,7 @@ func (s *Server) mediaCapture(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	w.Header().Set("Content-Type", "image/png")
-	w.Header().Set("Content-Disposition", `attachment; filename="StatHop-screenshot.png"`)
+	w.Header().Set("Content-Disposition", `attachment; filename="StatHub-screenshot.png"`)
 	w.Write(data)
 }
 

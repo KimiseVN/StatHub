@@ -97,6 +97,13 @@ webview.addEventListener("message", ({data}) => {
   byID("pair-access-hint").textContent = studioText(data.PairFilesOnly
     ? "Cho điện thoại của người khác. Không gõ chữ, điều khiển hay xem Tổng quan, và không được ghi nhớ."
     : "Cho điện thoại của bạn: gõ chữ, điều khiển, xem Tổng quan và gửi nhận tệp.");
+  byID("pair-reach").hidden = !data.CanOutside;
+  for (const button of document.querySelectorAll("[data-pair-reach]")) {
+    button.setAttribute("aria-pressed", String((button.dataset.pairReach === "outside") === !!data.PairOutside));
+  }
+  byID("pair-reach-hint").textContent = studioText(data.PairOutside
+    ? "Qua Tailscale. Điện thoại phải cài Tailscale, cùng tài khoản và đang bật."
+    : "Chỉ khi điện thoại cùng Wi-Fi hoặc router với PC.");
   for (const image of [byID("qr"), byID("setup-qr")]) {
     const value = data.QR && "data:image/png;base64," + data.QR;
     if (value && image.getAttribute("src") !== value) image.src = value;
@@ -115,15 +122,29 @@ webview.addEventListener("message", ({data}) => {
   byID("setup-hint").hidden = !!data.QR;
   byID("setup-hint").textContent = byID("qr-hint").textContent;
   countdown();
+  renderReader(data.Reader);
+  renderReaderDevice(data.ReaderSeen);
   renderDevices(data.Phones);
   renderStudio(data);
 });
+// The e-reader has no pairing: it holds a key and asks once a minute.
+function renderReaderDevice(reader) {
+  byID("reader-device").hidden = !reader;
+  if (!reader) return;
+  byID("reader-device-dot").style.background = reader.Online ? "#4ade80" : "#6b7280";
+  byID("reader-device-state").textContent = studioText(reader.Online ? "Đang kết nối" : "Ngoại tuyến");
+  byID("reader-device-detail").textContent = reader.At
+    ? reader.Address + " · " + studioText("Đọc lần cuối") + " " + new Date(reader.At).toLocaleTimeString(studioLocale(), studioHour({hour: "2-digit", minute: "2-digit"}))
+    : studioText("Chưa đọc lần nào từ khi StatHub mở. Mở StatHub trên máy đọc sách.");
+}
 byID("picked").addEventListener("change", () => { selectedDevice(); resetTargets(); });
 document.addEventListener("click", event => {
   const card = event.target.closest(".device");
   if (card) { byID("picked").value = card.dataset.id; selectedDevice(); resetTargets(); }
   const access = event.target.closest("button[data-pair-access]");
   if (access) return action("pair-access", 0, "", {Value:access.dataset.pairAccess});
+  const reach = event.target.closest("button[data-pair-reach]");
+  if (reach) return action("pair-reach", 0, "", {Value:reach.dataset.pairReach});
   const button = event.target.closest("button[data-act]");
   if (!button || button.disabled) return;
   if (button.id === "source-media-access") return action("access", Number(byID("picked").value));

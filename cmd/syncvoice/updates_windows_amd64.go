@@ -25,7 +25,7 @@ type windowsUpdateView struct {
 	installing bool
 	percent    int
 	problem    string
-	blocked    bool   // StatHop may not write to its folder.
+	blocked    bool   // StatHub may not write to its folder.
 	told       string // version that a balloon already announced
 }
 
@@ -122,9 +122,9 @@ func (d *desktop) foundUpdate(found updates.Status, beta bool) {
 	}
 	view.told = found.LatestVersion
 	// The sidebar still shows the version if Windows suppresses the balloon.
-	_ = d.tray.ShowInfo("StatHop", fmt.Sprintf(d.text(
-		"Đã có StatHop %s. Mở StatHop để cập nhật.",
-		"StatHop %s is available. Open StatHop to update."), found.LatestVersion))
+	_ = d.tray.ShowInfo("StatHub", fmt.Sprintf(d.text(
+		"Đã có StatHub %s. Mở StatHub để cập nhật.",
+		"StatHub %s is available. Open StatHub to update."), found.LatestVersion))
 }
 
 func (d *desktop) checkUpdatesNow() {
@@ -153,7 +153,7 @@ func (d *desktop) checkUpdatesNow() {
 
 func (d *desktop) renderUpdate() {
 	view := &d.updateView
-	version := "StatHop " + view.state.CurrentVersion
+	version := "StatHub " + view.state.CurrentVersion
 	var status string
 	switch view.state.State {
 	case updates.Checking:
@@ -164,7 +164,7 @@ func (d *desktop) renderUpdate() {
 		status = version + d.text(" · Chưa kiểm tra được bản mới. Sẽ thử lại sau.",
 			" · Could not check for updates. Will try again later.")
 	case updates.Development:
-		status = d.text("StatHop · Bản phát triển", "StatHop · Development build")
+		status = d.text("StatHub · Bản phát triển", "StatHub · Development build")
 	case updates.Available:
 		status = d.text("Đang dùng ", "Running ") + version + "."
 	}
@@ -185,18 +185,18 @@ func (d *desktop) updateMessage() string {
 	view := &d.updateView
 	switch {
 	case view.installing && view.percent == 100:
-		return fmt.Sprintf(d.text("Đang cập nhật lên %s. StatHop sẽ tự mở lại sau vài giây.",
-			"Updating to %s. StatHop opens again in a few seconds."), view.state.LatestVersion)
+		return fmt.Sprintf(d.text("Đang cập nhật lên %s. StatHub sẽ tự mở lại sau vài giây.",
+			"Updating to %s. StatHub opens again in a few seconds."), view.state.LatestVersion)
 	case view.installing:
 		return fmt.Sprintf(d.text("Đang tải %s… %d%%", "Downloading %s… %d%%"), view.state.LatestVersion, view.percent)
 	case view.problem != "":
 		return view.problem
 	case view.state.Package != nil:
-		return fmt.Sprintf(d.text("Có phiên bản %s. StatHop sẽ tự mở lại sau khi cập nhật.",
-			"Version %s is available. StatHop opens again after the update."), view.state.LatestVersion)
+		return fmt.Sprintf(d.text("Có phiên bản %s. StatHub sẽ tự mở lại sau khi cập nhật.",
+			"Version %s is available. StatHub opens again after the update."), view.state.LatestVersion)
 	}
-	return fmt.Sprintf(d.text("Có phiên bản %s. Tải bản mới rồi thoát StatHop để thay bản cũ.",
-		"Version %s is available. Download it, then quit StatHop to replace the old version."), view.state.LatestVersion)
+	return fmt.Sprintf(d.text("Có phiên bản %s. Tải bản mới rồi thoát StatHub để thay bản cũ.",
+		"Version %s is available. Download it, then quit StatHub to replace the old version."), view.state.LatestVersion)
 }
 
 func (d *desktop) openUpdateURL(address string) {
@@ -206,7 +206,7 @@ func (d *desktop) openUpdateURL(address string) {
 	err := windows.ShellExecute(windows.Handle(d.window.Handle()), windows.StringToUTF16Ptr("open"),
 		windows.StringToUTF16Ptr(address), nil, nil, win.SW_SHOWNORMAL)
 	if err != nil {
-		walk.MsgBox(d.window, "StatHop", d.text("Không mở được trình duyệt. Hãy tải bản mới tại github.com/qthanhfc/StatHop/releases.",
-			"Could not open your browser. Download the update at github.com/qthanhfc/StatHop/releases."), walk.MsgBoxOK|walk.MsgBoxIconError)
+		walk.MsgBox(d.window, "StatHub", d.text("Không mở được trình duyệt. Hãy tải bản mới tại github.com/KimiseVN/StatHub/releases.",
+			"Could not open your browser. Download the update at github.com/KimiseVN/StatHub/releases."), walk.MsgBoxOK|walk.MsgBoxIconError)
 	}
 }

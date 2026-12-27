@@ -86,7 +86,7 @@ func TestConfigMovesToAnotherPCWithoutSecrets(t *testing.T) {
 	now := time.Now()
 	source.options.Hour12, source.options.TimeZone, source.options.Appearance.Accent = true, "Asia/Tokyo", "teal"
 	source.options.HidePersonal, source.options.BackupDir = true, `E:\private`
-	path := filepath.Join(t.TempDir(), "StatHop.json")
+	path := filepath.Join(t.TempDir(), "StatHub.json")
 	if err := writeConfig(path, source.exportConfig(now)); err != nil {
 		t.Fatal(err)
 	}
@@ -167,7 +167,7 @@ func TestConfigMovesToAnotherPCWithoutSecrets(t *testing.T) {
 	}
 
 	// The backup restores what the import replaced.
-	backups, _ := filepath.Glob(filepath.Join(appData, "SyncVoice", "backups", "*.json"))
+	backups, _ := filepath.Glob(filepath.Join(appData, "StatHub", "backups", "*.json"))
 	if len(backups) != 1 {
 		t.Fatal(backups)
 	}

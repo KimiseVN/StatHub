@@ -75,7 +75,7 @@ func (d *desktop) overviewWidgets() declarative.Widget {
 
 func overviewPinsPath() string {
 	if dir, err := os.UserConfigDir(); err == nil {
-		return filepath.Join(dir, "SyncVoice", "overview-pins.txt")
+		return filepath.Join(dir, "StatHub", "overview-pins.txt")
 	}
 	return ""
 }

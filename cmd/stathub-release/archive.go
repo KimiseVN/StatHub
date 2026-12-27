@@ -33,7 +33,7 @@ func fetch(ctx context.Context, client *http.Client, tag, name string) (updates.
 	if err != nil {
 		return updates.Statement{}, err
 	}
-	file, err := os.CreateTemp("", "stathop-release-*.zip")
+	file, err := os.CreateTemp("", "stathub-release-*.zip")
 	if err != nil {
 		return updates.Statement{}, err
 	}
@@ -86,12 +86,12 @@ func describe(path, tag, name string) (updates.Statement, error) {
 	if err != nil {
 		return updates.Statement{}, err
 	}
-	// StatHop refuses a package without its program at the top.
+	// StatHub refuses a package without its program at the top.
 	archive, err := zip.NewReader(file, size)
 	if err == nil {
-		err = errors.New("không có StatHop.exe trong tệp ZIP")
+		err = errors.New("không có StatHub.exe trong tệp ZIP")
 		for _, entry := range archive.File {
-			if entry.Name == "StatHop.exe" {
+			if entry.Name == "StatHub.exe" {
 				err = nil
 			}
 		}

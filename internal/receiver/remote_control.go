@@ -41,7 +41,7 @@ func (phone *phoneSession) mediaControlActive(now time.Time) bool {
 }
 
 // RemoteControlActive is used by the local Windows indicator, including when
-// the StatHop window is hidden in the tray.
+// the StatHub window is hidden in the tray.
 func (s *Server) RemoteControlActive() bool {
 	s.mu.Lock()
 	defer s.mu.Unlock()
@@ -98,6 +98,9 @@ func (s *Server) SetTrackpadPreferences(preferences TrackpadPreferences) {
 }
 
 func (s *Server) remoteRequestInLAN(r *http.Request) bool {
+	if _, outside := outsideAddress(r); outside {
+		return fromTailnet(r)
+	}
 	prefix := s.options.RemoteLAN
 	if !prefix.IsValid() {
 		return true

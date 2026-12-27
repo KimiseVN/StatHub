@@ -49,7 +49,7 @@ type studioAIProvider struct {
 
 func additionalAIPath() string {
 	if dir, err := os.UserConfigDir(); err == nil {
-		return filepath.Join(dir, "SyncVoice", "overview-ai-sources.json")
+		return filepath.Join(dir, "StatHub", "overview-ai-sources.json")
 	}
 	return ""
 }

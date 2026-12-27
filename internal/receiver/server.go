@@ -94,6 +94,12 @@ type SendOptions struct {
 	Dashboard           func() overview.PhoneDashboard
 	Calendar            CalendarOptions
 	Appearance          func() ui.Appearance
+	// EReaderKey returns the key of the e-reader, or "" when none is set up.
+	EReaderKey func() string
+	// EReaderLayout returns how the owner arranged the page of the e-reader.
+	EReaderLayout func() EReaderLayout
+	// EReaderSeen is told the address of an e-reader that read with its key.
+	EReaderSeen func(address string)
 	// ConfirmPairing asks a new phone for the number passed to PairingCode.
 	ConfirmPairing func() bool
 	PairingCode    func(*Server, PairingCode)
@@ -161,6 +167,7 @@ type Server struct {
 	origin    string
 	name      string
 	http      *http.Server
+	outside   *outsideListener
 	mux       *http.ServeMux
 	deliver   func(string) Delivery
 	paired    func(*Server, time.Time)
@@ -198,6 +205,12 @@ var phoneStyle []byte
 
 //go:embed web/phone.js
 var phoneScript []byte
+
+//go:embed web/scan-pair.js
+var scanPairScript []byte
+
+//go:embed web/vendor/jsqr-1.4.0/jsQR.js
+var qrReaderScript []byte
 
 //go:embed web/vendor/tweetnacl-1.0.3/nacl-fast.min.js
 var signingScript []byte
@@ -331,6 +344,8 @@ func newServer(address, name string, deliver func(string) Delivery, paired func(
 	server.mux.HandleFunc("GET /{$}", asset("text/html; charset=utf-8", []byte(ui.Released(string(phonePage)))))
 	server.mux.HandleFunc("GET /phone.css", asset("text/css; charset=utf-8", phoneStyle))
 	server.mux.HandleFunc("GET /phone.js", asset("text/javascript; charset=utf-8", phoneScript))
+	server.mux.HandleFunc("GET /scan-pair.js", asset("text/javascript; charset=utf-8", scanPairScript))
+	server.mux.HandleFunc("GET /jsqr.js", asset("text/javascript; charset=utf-8", qrReaderScript))
 	server.mux.HandleFunc("GET /phone-signing.js", asset("text/javascript; charset=utf-8", signingScript))
 	server.mux.HandleFunc("GET /remember-phone.js", asset("text/javascript; charset=utf-8", rememberPhoneScript))
 	server.mux.HandleFunc("GET /old-browser.js", asset("text/javascript; charset=utf-8", oldBrowserScript))
@@ -363,6 +378,7 @@ func newServer(address, name string, deliver func(string) Delivery, paired func(
 	server.mux.HandleFunc("GET /api/session", server.session)
 	server.mux.HandleFunc("POST /api/session/latency", server.phoneLatencyReply)
 	server.registerDashboard()
+	server.mux.HandleFunc("GET /api/eink", server.eink)
 	server.mux.HandleFunc("POST /api/send", server.send)
 	server.mux.HandleFunc("POST /api/text/preview", server.previewText)
 	server.mux.HandleFunc("POST /api/trackpad/start", server.startTrackpad)
@@ -552,6 +568,13 @@ func (s *Server) Close() {
 	if s.http != nil {
 		s.http.Close()
 	}
+	s.mu.Lock()
+	outside := s.outside
+	s.outside = nil
+	s.mu.Unlock()
+	if outside != nil {
+		outside.http.Close()
+	}
 }
 
 func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
@@ -564,7 +587,13 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	}
 	w.Header().Set("Content-Security-Policy", "default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' blob:; media-src 'self'; connect-src "+connect+"; manifest-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'")
 	origin := s.origin
-	if s.numeric != "" && r.Host == s.numeric {
+	if outside, ok := outsideAddress(r); ok {
+		if r.Host != outside {
+			http.Error(w, "Unexpected host", http.StatusMisdirectedRequest)
+			return
+		}
+		origin = "http://" + outside
+	} else if s.numeric != "" && r.Host == s.numeric {
 		origin = "http://" + s.numeric
 	} else if r.Host != s.address {
 		http.Error(w, "Unexpected host", http.StatusMisdirectedRequest)

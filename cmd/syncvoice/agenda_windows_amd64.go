@@ -44,7 +44,7 @@ type agendaSource struct {
 
 func agendaPath() string {
 	if dir, err := os.UserConfigDir(); err == nil {
-		return filepath.Join(dir, "SyncVoice", "agenda.json")
+		return filepath.Join(dir, "StatHub", "agenda.json")
 	}
 	return ""
 }

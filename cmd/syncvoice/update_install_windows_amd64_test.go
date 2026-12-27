@@ -11,7 +11,7 @@ import (
 	"syncvoice/internal/updates"
 )
 
-const updateTestMode = "STATHOP_UPDATE_TEST"
+const updateTestMode = "STATHUB_UPDATE_TEST"
 
 // The test program also plays the new version that startUpdated launches.
 func init() {

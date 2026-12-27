@@ -23,7 +23,7 @@ type desktopLog struct {
 
 func desktopLogDir() string {
 	if dir, err := os.UserConfigDir(); err == nil {
-		return filepath.Join(dir, "SyncVoice", "logs")
+		return filepath.Join(dir, "StatHub", "logs")
 	}
 	return ""
 }
@@ -43,12 +43,12 @@ func (d *desktop) openLog(dir string) {
 		crash.Close()
 	}
 	version := windows.RtlGetVersion()
-	log.Info("StatHop started", "version", updates.Version, "windows", version.BuildNumber)
+	log.Info("StatHub started", "version", updates.Version, "windows", version.BuildNumber)
 }
 
 func (d *desktop) closeLog() {
 	if d.logs.closer != nil {
-		d.logger().Info("StatHop closed")
+		d.logger().Info("StatHub closed")
 		_ = debug.SetCrashOutput(nil, debug.CrashOptions{})
 		d.logs.closer.Close()
 	}

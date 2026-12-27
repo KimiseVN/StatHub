@@ -393,7 +393,7 @@ func (s *studioView) desktopAction(r studioAction) bool {
 			if app.id() != r.Key {
 				continue
 			}
-			if walk.MsgBox(d.window, "StatHop", d.text("Gỡ "+app.Name+" khỏi Mở nhanh trên điện thoại?", "Remove "+app.Name+" from quick launch on the phone?"), walk.MsgBoxYesNo|walk.MsgBoxIconQuestion) == walk.DlgCmdYes {
+			if walk.MsgBox(d.window, "StatHub", d.text("Gỡ "+app.Name+" khỏi Mở nhanh trên điện thoại?", "Remove "+app.Name+" from quick launch on the phone?"), walk.MsgBoxYesNo|walk.MsgBoxIconQuestion) == walk.DlgCmdYes {
 				if d.mediaApps.save(slices.Delete(apps, i, i+1)) != nil {
 					s.feedback = d.text("Không lưu được danh sách ứng dụng.", "Could not save the app list.")
 				} else {
@@ -512,7 +512,7 @@ func (s *studioView) changeVPS(r studioAction) {
 		if monitor == nil || !monitor.settings.Connection.Valid() || monitor.settings.Enabled == enable {
 			return
 		}
-		if !enable && walk.MsgBox(d.window, "StatHop", d.text("Dừng theo dõi VPS này và giữ cấu hình?", "Pause monitoring this VPS and keep its settings?"), walk.MsgBoxYesNo|walk.MsgBoxIconQuestion) != walk.DlgCmdYes {
+		if !enable && walk.MsgBox(d.window, "StatHub", d.text("Dừng theo dõi VPS này và giữ cấu hình?", "Pause monitoring this VPS and keep its settings?"), walk.MsgBoxYesNo|walk.MsgBoxIconQuestion) != walk.DlgCmdYes {
 			return
 		}
 		settings := monitor.settings
@@ -525,7 +525,7 @@ func (s *studioView) changeVPS(r studioAction) {
 		return
 	case "vps-remove":
 		if monitor == nil || !monitor.settings.Connection.Valid() ||
-			walk.MsgBox(d.window, "StatHop", d.text("Xóa cấu hình VPS này khỏi StatHop?", "Remove this VPS from StatHop?"), walk.MsgBoxYesNo|walk.MsgBoxIconWarning) != walk.DlgCmdYes {
+			walk.MsgBox(d.window, "StatHub", d.text("Xóa cấu hình VPS này khỏi StatHub?", "Remove this VPS from StatHub?"), walk.MsgBoxYesNo|walk.MsgBoxIconWarning) != walk.DlgCmdYes {
 			return
 		}
 		s.commitVPS(id, nil, d.text("Đã xóa cấu hình VPS.", "VPS removed."), false)

@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="docs/images/logo.png" alt="StatHop" width="96">
+  <img src="docs/images/logo.png" alt="StatHub" width="96">
 </p>
 
-<h1 align="center">StatHop</h1>
+<h1 align="center">StatHub</h1>
 
 <p align="center">
   Turn your phone into a live dashboard, trackpad, scanner and file drop for your computer.<br>
@@ -10,14 +10,13 @@
 </p>
 
 <p align="center">
-  <a href="https://stathop.cc">Website</a> ·
-  <a href="https://github.com/qthanhfc/StatHop/releases/latest">Download</a> ·
+  <a href="https://github.com/KimiseVN/StatHub/releases/latest">Download</a> ·
   <a href="#get-started-on-windows">Get started</a> ·
   <a href="#every-screen">Screenshots</a> ·
   <a href="docs/advanced.md">Advanced setup</a>
 </p>
 
-![StatHop Overview on a phone in landscape, with a clock, weather, Pomodoro timer, AI usage limits, PC sensors and VPS status](docs/images/screens/phone-overview-landscape.png)
+![StatHub Overview on a phone in landscape, with a clock, weather, Pomodoro timer, AI usage limits, PC sensors and VPS status](docs/images/screens/phone-overview-landscape.png)
 
 ## What you can do
 
@@ -27,7 +26,7 @@
 - **Monitor servers.** CPU, RAM, disk, latency and service status for each VPS, read over SSH.
 - **Type from your phone.** Write, paste or dictate on the phone. The text lands at the cursor on your computer.
 - **Send files both ways.** Photos and documents go from phone to PC or from PC to phone.
-- **Scan paper into PDF.** StatHop finds the edges, straightens the page and recognizes the text.
+- **Scan paper into PDF.** StatHub finds the edges, straightens the page and recognizes the text.
 - **Control Windows.** Use the phone as a trackpad, media remote and app launcher. View the PC screen and tap on it (experimental).
 - **Get alerts.** Windows notifications for a full disk, a hot CPU, a low AI quota or a stopped service.
 
@@ -49,12 +48,14 @@ The phone needs Safari with iOS 15.4 or later (iPhone 6s and newer), or a curren
 ## Get started on Windows
 
 > [!NOTE]
-> StatHop is the new name of SyncVoice. Versions up to v0.8.3 have the old name and an earlier interface. They cannot find the new versions by themselves, so [upgrade once by hand](#upgrade-from-syncvoice).
+> StatHub is based on [StatHop](https://github.com/qthanhfc/StatHop) by qthanhfc, used under the MIT license.
 
-1. Open the [latest release](https://github.com/qthanhfc/StatHop/releases/latest) and download the file that ends in `windows-x64.zip`. Right-click it, choose **Extract All** and open the extracted folder.
-2. Double-click **StatHop.exe**. StatHop has no digital signature, so Windows may show **Windows protected your PC**. If you downloaded it from the page above, choose **More info → Run anyway**.
+> StatHub is the new name of SyncVoice. Versions up to v0.8.3 have the old name and an earlier interface. They cannot find the new versions by themselves, so [upgrade once by hand](#upgrade-from-syncvoice).
+
+1. Open the [latest release](https://github.com/KimiseVN/StatHub/releases/latest) and download the file that ends in `windows-x64.zip`. Right-click it, choose **Extract All** and open the extracted folder.
+2. Double-click **StatHub.exe**. StatHub has no digital signature, so Windows may show **Windows protected your PC**. If you downloaded it from the page above, choose **More info → Run anyway**.
 3. Connect the phone and the computer to the same Wi-Fi or router. If Windows asks about network access, allow **Private networks**.
-4. Open the phone's camera, point it at the QR code in StatHop and tap the link.
+4. Open the phone's camera, point it at the QR code in StatHub and tap the link.
 
 ![Devices page with paired phones and the QR code for pairing another one](docs/images/screens/pc-devices.png)
 
@@ -66,7 +67,7 @@ For an extra check, turn on **Settings → Confirm a 6-digit code when pairing**
 
 ### Open it again later
 
-StatHop remembers a phone paired with full access. Bookmark the page in your phone's browser and open the bookmark when both devices are on the same network.
+StatHub remembers a phone paired with full access. Bookmark the page in your phone's browser and open the bookmark when both devices are on the same network.
 
 The QR code opens the computer's IP address, so it works on every phone. iPhones and most phones with Android 12 or later then move to the computer's `.local` name, and their bookmark keeps working when the router gives the computer another IP address. Other phones stay on the IP address. If their bookmark stops opening, scan a new QR code.
 
@@ -75,10 +76,10 @@ The QR code opens the computer's IP address, so it works on every phone. iPhones
 
 A Home Screen app does not share its pairing data with Safari, so it has to be paired once on its own.
 
-1. Add StatHop to the Home Screen from Safari, then open it from the new icon.
+1. Add StatHub to the Home Screen from Safari, then open it from the new icon.
 2. On the PC, create a new QR code.
-3. Point the iPhone camera at the code and **copy the link without opening it**.
-4. Paste it into **Pairing link** in the Home Screen app and tap **Connect**.
+3. In the Home Screen app, tap **Scan QR code** and photograph the code on the PC. The app reads it and connects.
+4. If it cannot read the photo, photograph the code with Camera, touch and hold it in Photos, choose **Copy Link**, paste it into **Pairing link** and tap **Connect**.
 
 If the app reports a different address, open the current QR code in Safari, add the icon again and pair it with another new code.
 
@@ -87,21 +88,21 @@ If the app reports a different address, open the current QR code in Safari, add 
 ### Upgrade from SyncVoice
 
 1. Right-click the SyncVoice icon near the clock and choose **Quit**. The new version does not start while the old one is running.
-2. Extract the new ZIP to its own folder and open **StatHop.exe**.
+2. Extract the new ZIP to its own folder and open **StatHub.exe**.
 
 Settings, remembered phones and received files stay in place.
 
-### Update StatHop
+### Update StatHub
 
-StatHop looks for a new version when it opens and once a day after that. On Windows, a card then appears at the bottom of the sidebar. Choose **Update now** there or in **Settings**. StatHop downloads the new version, checks that it comes from the StatHop maintainer, closes and opens again. If the new version does not start, the old one comes back by itself. Nothing is installed until you choose the button.
+StatHub looks for a new version when it opens and once a day after that. On Windows, a card then appears at the bottom of the sidebar. Choose **Update now** there or in **Settings**. StatHub downloads the new version, checks that it comes from the StatHub maintainer, closes and opens again. If the new version does not start, the old one comes back by itself. Nothing is installed until you choose the button.
 
-- If StatHop cannot write to its own folder, choose **Download update** and replace **StatHop.exe** yourself.
+- If StatHub cannot write to its own folder, choose **Download update** and replace **StatHub.exe** yourself.
 - On macOS and Linux, download the new version yourself.
 - Choose **Settings → Release channel → Beta** to get test versions too.
 
 ## Dashboard
 
-Once paired, the phone opens the Overview, which it calls **Board**. Turn it sideways for the full three-column layout. StatHop asks the browser to keep the screen on while the page is visible.
+Once paired, the phone opens the Overview, which it calls **Board**. Turn it sideways for the full three-column layout. StatHub asks the browser to keep the screen on while the page is visible.
 
 Swipe left for **Control** and right for the **Calendar**. The three pages form a ring, so you can keep swiping the same way. On Control, swipe outside the trackpad. The three dots at the bottom show where you are.
 
@@ -112,7 +113,7 @@ The month is always there. Connect a calendar under **Data sources** to add your
 ![Calendar page in landscape with the month, the next meeting, today's events and countdowns](docs/images/screens/phone-calendar-landscape.png)
 
 - Tap a day to see its events and reminders, with the weather for the next seven days.
-- Tap **+** to add a reminder or a countdown. StatHop saves them on the PC and does not write to your Google, Outlook or iCloud calendar.
+- Tap **+** to add a reminder or a countdown. StatHub saves them on the PC and does not write to your Google, Outlook or iCloud calendar.
 - When an event has a Google Meet, Zoom, Microsoft Teams, Webex, Whereby or Jitsi link, **Open on PC** starts the meeting on the computer.
 - Notifications appear 10 minutes before an event. Tap the event to choose another time or none.
 - Vietnamese lunar dates and holidays follow your language and time zone. Change this under **Settings → Vietnamese lunar dates and holidays**.
@@ -127,7 +128,7 @@ Choose the background, accent color, number font, corner radius and density unde
 
 ### Connect your data
 
-**Data sources** shows what StatHop is reading and lets you check each source.
+**Data sources** shows what StatHub is reading and lets you check each source.
 
 ![Data sources page with AI services, computer sensors, two VPS servers, weather, calendar, music and GitHub CI](docs/images/screens/pc-data-sources.png)
 
@@ -137,15 +138,15 @@ Choose the background, accent color, number font, corner radius and density unde
 | More AI services | An OpenRouter API key, a JSON API or a local JSON file |
 | GPU, temperature and fan | A supported AMD driver or [LibreHardwareMonitor](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor) |
 | VPS | SSH access with an existing key, and Prometheus with Node Exporter on the server |
-| Calendar | A private iCalendar link or an `.ics` file from Google Calendar, Outlook or iCloud. StatHop only reads it. |
+| Calendar | A private iCalendar link or an `.ics` file from Google Calendar, Outlook or iCloud. StatHub only reads it. |
 | GitHub CI | The repository name, such as `owner/repo`. Runs appear on the PC. |
 | Weather and clock | Your location. The default is Hanoi, so choose yours under **Weather → Choose location**. |
 
-The board shows the tokens of the current 5-hour session, of today and of the week since Monday, and the requests of the week. StatHop adds them up from the session files of Claude Code, Claude Desktop and Codex on this PC, and only takes the counts. Claude Desktop often runs its sessions in the cloud. Use in the cloud, on the web, on other devices or inside WSL leaves no counts here. The board then says **Not run on this PC**, while the limits still include that use. Codex may also report totals of the account. Antigravity only reports its limits.
+The board shows the tokens of the current 5-hour session, of today and of the week since Monday, and the requests of the week. StatHub adds them up from the session files of Claude Code, Claude Desktop and Codex on this PC, and only takes the counts. Claude Desktop often runs its sessions in the cloud. Use in the cloud, on the web, on other devices or inside WSL leaves no counts here. The board then says **Not run on this PC**, while the limits still include that use. Codex may also report totals of the account. Antigravity only reports its limits.
 
 ### Set up alerts
 
-Create rules under **Alerts & automation** and choose how long a condition must last before Windows notifies you. Quiet hours keep the history without showing notifications. Alerts work while StatHop is running, including in the tray.
+Create rules under **Alerts & automation** and choose how long a condition must last before Windows notifies you. Quiet hours keep the history without showing notifications. Alerts work while StatHub is running, including in the tray.
 
 ![Alerts page with five rules, their history and quiet hours](docs/images/screens/pc-alerts.png)
 
@@ -176,7 +177,7 @@ On Windows you can also send the text to the clipboard or save it in the inbox. 
 
 ### Files
 
-**Phone to PC.** Open **Files**, choose photos or documents and tap **Send to computer**. Files go to **Pictures → StatHop**, or to the existing **SyncVoice** folder if you used an earlier version. On Windows, tap the destination to attach a file to a Codex draft or fill in an open file picker instead.
+**Phone to PC.** Open **Files**, choose photos or documents and tap **Send to computer**. Files go to **Pictures → StatHub**, or to the existing **SyncVoice** folder if you used an earlier version. On Windows, tap the destination to attach a file to a Codex draft or fill in an open file picker instead.
 
 **PC to phone.** Drop files on **Inbox & sharing**, or choose **Choose files**. They appear under **Files from PC** on the phone, ready to download.
 
@@ -196,7 +197,7 @@ Open **OCR** and take a photo of each page, or import pictures with **+**. Check
 
 Drag to move the pointer, tap to click, and use two fingers to scroll or right-click. The same tab has media controls, app shortcuts and buttons to lock, mute, capture, sleep or shut down the PC. Sleep and shutdown ask for confirmation.
 
-**Mute mic** silences every microphone of the PC at once, whichever one your meeting uses. The button is red while they are muted. **Unmute mic** turns on again only those that StatHop muted. The meeting app itself may still show its own microphone button as on.
+**Mute mic** silences every microphone of the PC at once, whichever one your meeting uses. The button is red while they are muted. **Unmute mic** turns on again only those that StatHub muted. The meeting app itself may still show its own microphone button as on.
 
 Choose what the phone may do under **Remote control** on the PC.
 
@@ -227,32 +228,32 @@ A blue border and a bar with **Stop** stay on the PC screen while a phone is vie
 
 ![Remote control page with phone permissions, screen viewing, app shortcuts, system actions, trackpad and safety settings](docs/images/screens/pc-remote-control.png)
 
-**Phone microphone (experimental).** The companion app can stream the phone's microphone to Windows. It needs [VB-CABLE](https://vb-audio.com/Cable/) on the PC and a companion app that you build from [`mobile`](https://github.com/qthanhfc/StatHop/tree/main/mobile).
+**Phone microphone (experimental).** The companion app can stream the phone's microphone to Windows. It needs [VB-CABLE](https://vb-audio.com/Cable/) on the PC and a companion app that you build from [`mobile`](https://github.com/KimiseVN/StatHub/tree/main/mobile).
 
 ## Block ads on Windows
 
-StatHop includes a DNS filter for known advertising domains. **It starts by default** when StatHop opens and a network is available, and Windows may ask for permission to change DNS.
+StatHub includes a DNS filter for known advertising domains. **It starts by default** when StatHub opens and a network is available, and Windows may ask for permission to change DNS.
 
 Go to **Settings → Ad filtering → DNS ad blocking** to turn it off, pause it for 15 minutes or allow specific domains. Turning it off restores your previous DNS settings.
 
 From the same section you can also:
 
-- **Share the filter over Wi-Fi** so a phone on the same private network can use it. Set the phone's DNS back to automatic before you stop sharing, quit StatHop or put the PC to sleep, or the phone may lose internet access.
+- **Share the filter over Wi-Fi** so a phone on the same private network can use it. Set the phone's DNS back to automatic before you stop sharing, quit StatHub or put the PC to sleep, or the phone may lose internet access.
 - **Install the YouTube extension for Chrome**, which hides sponsored items and skips ads when YouTube allows it.
 
 DNS filtering cannot remove ads served from the same domain as the content, including many YouTube ads.
 
 ## Privacy and security
 
-- Phones connect directly to your computer over the local network. Text and files do not pass through a StatHop server.
+- Phones connect directly to your computer over the local network. Text and files do not pass through a StatHub server.
 - **The default QR code uses HTTP.** Use it only on a private network you trust. If you have a certificate and hostname that your phone trusts, you can set up HTTPS under **Settings → Session duration and HTTPS**.
-- **The PC screen is encrypted on its way to the phone**, also over HTTP, together with your taps and typing. A remembered phone signs its request, so someone who only listens on the network cannot open the view. HTTP does not protect the StatHop page itself from someone who can change traffic on your network. Use HTTPS if that is a concern.
+- **The PC screen is encrypted on its way to the phone**, also over HTTP, together with your taps and typing. A remembered phone signs its request, so someone who only listens on the network cannot open the view. HTTP does not protect the StatHub page itself from someone who can change traffic on your network. Use HTTPS if that is a concern.
 - Never share a pairing link. It gives access to your computer until it is used or expires.
 - You can change a phone's permissions, disconnect it, or use **Revoke all devices** to remove every phone at once.
 - **Hide personal details on the phone** keeps the PC name, AI plans, email addresses and the titles of events and reminders off the phone.
-- **Lock the window when you are away** asks for Windows Hello, a PIN or your Windows password before StatHop opens again. It hides the window from people at your desk. It does not protect files in your Windows account.
-- Reminders and countdowns that you add on the phone are saved on the PC. Notifications appear on the PC, and on the phone while StatHop is open there.
-- StatHop backs up its settings and reminders every day and keeps 14 copies on the PC. They contain no keys, passwords or paired phones.
+- **Lock the window when you are away** asks for Windows Hello, a PIN or your Windows password before StatHub opens again. It hides the window from people at your desk. It does not protect files in your Windows account.
+- Reminders and countdowns that you add on the phone are saved on the PC. Notifications appear on the PC, and on the phone while StatHub is open there.
+- StatHub backs up its settings and reminders every day and keeps 14 copies on the PC. They contain no keys, passwords or paired phones.
 - The activity log stays on the PC. It does not contain text, file names, links or pairing codes.
 - Some features contact outside services: weather (Open-Meteo), update checks and downloads (GitHub), the websites you add as shortcuts (to get their icon), and any AI, calendar or CI source you connect. Your phone's keyboard may use the internet for dictation.
 
@@ -260,7 +261,7 @@ DNS filtering cannot remove ads served from the same domain as the content, incl
 
 ## macOS and Linux
 
-Download the archive for your computer from the [latest release](https://github.com/qthanhfc/StatHop/releases/latest). The control panel opens in your desktop browser and shows the pairing QR code.
+Download the archive for your computer from the [latest release](https://github.com/KimiseVN/StatHub/releases/latest). The control panel opens in your desktop browser and shows the pairing QR code.
 
 - **macOS:** choose Apple Silicon or Intel and open the app. If macOS blocks it because it is not notarized, choose **System Settings → Privacy & Security → Open Anyway**. Grant Accessibility access when you choose **Allow typing**. [How to allow Accessibility access](https://support.apple.com/guide/mac-help/allow-accessibility-apps-to-access-your-mac-mh43185/mac)
 - **Linux:** install `xdotool` on X11 or `wtype` on Wayland. [Linux desktop setup](docs/advanced.md#linux-desktop-setup)
@@ -269,15 +270,15 @@ Download the archive for your computer from the [latest release](https://github.
 
 | Problem | What to try |
 | --- | --- |
-| The page opens but no button works | The browser is too old. iPhone 6, 6 Plus and older stop at iOS 12 and cannot run StatHop. Update iOS on a newer iPhone, or update Chrome on Android. |
-| StatHop shows no QR code | The PC needs an address in a local network. A VPS or rented server usually has only an internet address, so StatHop cannot pair there. If StatHop says that port 47745 is in use, quit StatHop in the other Windows session. |
-| The phone cannot open the page | Check that StatHop is running and both devices are on the same network. Guest Wi-Fi often blocks devices from reaching each other. |
+| The page opens but no button works | The browser is too old. iPhone 6, 6 Plus and older stop at iOS 12 and cannot run StatHub. Update iOS on a newer iPhone, or update Chrome on Android. |
+| StatHub shows no QR code | The PC needs an address in a local network. A VPS or rented server usually has only an internet address, so StatHub cannot pair there. If StatHub says that port 47745 is in use, quit StatHub in the other Windows session. |
+| The phone cannot open the page | Check that StatHub is running and both devices are on the same network. Guest Wi-Fi often blocks devices from reaching each other. |
 | The bookmark no longer connects | Open **Settings → Remembered phones** and switch the QR address to IP. Scan a new code and replace the bookmark. |
-| The window only says that StatHop couldn't open | Install the [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/), then quit StatHop from the tray and open it again. |
-| StatHop closes by itself | [Report it](https://github.com/qthanhfc/StatHop/issues) with your Windows version and the end of `%APPDATA%\SyncVoice\logs\stathop-crash.log`. |
+| The window only says that StatHub couldn't open | Install the [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/), then quit StatHub from the tray and open it again. |
+| StatHub closes by itself | [Report it](https://github.com/KimiseVN/StatHub/issues) with your Windows version and the end of `%APPDATA%\StatHub\logs\stathop-crash.log`. |
 | Text does not appear | Click the destination field again, release any held keys and tap **Retry**. |
 | A file is missing from a chat draft | Right-click the tray icon and choose **Show most recent file in Explorer**, then attach it yourself. |
-| **Recognize text** fails on the phone | Try again closer to the Wi-Fi router: the first use loads about 3 MB from the PC. In Lockdown Mode, turn it off for this page. If it still fails, [report](https://github.com/qthanhfc/StatHop/issues) the words in brackets. |
+| **Recognize text** fails on the phone | Try again closer to the Wi-Fi router: the first use loads about 3 MB from the PC. In Lockdown Mode, turn it off for this page. If it still fails, [report](https://github.com/KimiseVN/StatHub/issues) the words in brackets. |
 | An HEIC photo cannot be sent | Export it as JPG, or import it in **OCR** to make a PDF. |
 | A website stopped working | Pause the ad filter for 15 minutes. If that helps, add the site to the allowlist. |
 
@@ -286,12 +287,12 @@ Download the archive for your computer from the [latest release](https://github.
 You need Git, Go 1.26 or later and, on Windows, PowerShell 7.4 or later.
 
 ```powershell
-git clone https://github.com/qthanhfc/StatHop.git
-cd StatHop
+git clone https://github.com/KimiseVN/StatHub.git
+cd StatHub
 pwsh -File scripts/build.ps1 -Version v1.0.0-dev
 ```
 
-The script writes `dist/v1.0.0-dev/StatHop.exe` and a ZIP with its checksum.
+The script writes `dist/v1.0.0-dev/StatHub.exe` and a ZIP with its checksum.
 
 On macOS or Linux:
 
@@ -345,4 +346,4 @@ The other pages appear above: [Screen layout](docs/images/screens/pc-layout.png)
 
 ## License
 
-StatHop is available under the [MIT License](LICENSE).
+StatHub is available under the [MIT License](LICENSE).

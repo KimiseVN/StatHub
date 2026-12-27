@@ -76,6 +76,9 @@ func (d *desktop) startReceiver(network localnet.Candidate) bool {
 		Dashboard:         d.phoneDashboard,
 		Calendar:          receiver.CalendarOptions{Read: d.phoneAgenda, Change: d.agenda.change, OpenMeeting: d.openMeeting},
 		Appearance:        d.phoneAppearance,
+		EReaderKey:        d.ereaderKey,
+		EReaderLayout:     d.ereaderLayout,
+		EReaderSeen:       d.sawEReader,
 		ConfirmPairing:    d.confirmsPairing,
 		PairingCode: func(server *receiver.Server, code receiver.PairingCode) {
 			d.onUI(func() { d.showPairingCode(server, code) })
@@ -88,22 +91,23 @@ func (d *desktop) startReceiver(network localnet.Candidate) bool {
 		}
 		d.logger().Error("receiver not started", "error", err)
 		if port != 0 && (errors.Is(err, windows.WSAEADDRINUSE) || errors.Is(err, windows.WSAEACCES)) {
-			d.setStatus(fmt.Sprintf("Không tạo được mã QR vì cổng %d đang bận. Có thể StatHop đang chạy trong phiên đăng nhập Windows khác. Hãy thoát nó rồi tạo mã mới.", port),
-				fmt.Sprintf("No QR code, because port %d is in use. StatHop may be running in another Windows session. Quit it there, then create a new code.", port))
+			d.setStatus(fmt.Sprintf("Không tạo được mã QR vì cổng %d đang bận. Có thể StatHub đang chạy trong phiên đăng nhập Windows khác. Hãy thoát nó rồi tạo mã mới.", port),
+				fmt.Sprintf("No QR code, because port %d is in use. StatHub may be running in another Windows session. Quit it there, then create a new code.", port))
 			return false
 		}
-		d.setStatus("Không mở được bộ nhận StatHop: "+err.Error(), "Could not start the StatHop receiver: "+err.Error())
+		d.setStatus("Không mở được bộ nhận StatHub: "+err.Error(), "Could not start the StatHub receiver: "+err.Error())
 		return false
 	}
 	server.SetTrackpadIdleTimeout(time.Duration(d.remote.IdleMinutes) * time.Minute)
 	server.SetTrackpadPreferences(d.remote.Trackpad)
 	d.server, d.listenIP, d.stopAnnounce = server, network.IP, stop
+	d.listenOutside()
 	d.logger().Info("receiver started", "https", managed != nil || d.useLocalCertificate, "localName", host != "")
 	return true
 }
 
 func (d *desktop) restoreRememberedListener() {
-	if d.hasRememberedPhones() {
+	if d.needsListener() {
 		if networks, err := localnet.Candidates(); err == nil {
 			d.refreshRememberedListener(networks)
 		}
@@ -118,17 +122,19 @@ func (d *desktop) watchRememberedNetworks(ctx context.Context) {
 		case <-ctx.Done():
 			return
 		case <-ticker.C:
-			if d.hasRememberedPhones() {
+			if d.needsListener() {
 				if networks, err := localnet.Candidates(); err == nil {
 					d.onUI(func() { d.refreshRememberedListener(networks) })
 				}
 			}
+			// Tailscale often starts or stops after StatHub.
+			d.onUI(d.listenOutside)
 		}
 	}
 }
 
 func (d *desktop) refreshRememberedListener(networks []localnet.Candidate) {
-	if !d.hasRememberedPhones() {
+	if !d.needsListener() {
 		return
 	}
 	preferred := d.rememberedIP(networks)

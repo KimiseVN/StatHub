@@ -94,7 +94,7 @@ func (s *studioView) loadLayouts() {
 		store.err = err
 		return
 	}
-	store.path = filepath.Join(dir, "SyncVoice", "dashboard-layouts.json")
+	store.path = filepath.Join(dir, "StatHub", "dashboard-layouts.json")
 	data, err := os.ReadFile(store.path)
 	if errors.Is(err, os.ErrNotExist) {
 		return

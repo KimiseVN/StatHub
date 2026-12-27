@@ -10,12 +10,17 @@ import (
 	"os/signal"
 	"syscall"
 
+	"syncvoice/internal/appdata"
 	"syncvoice/internal/localui"
 )
 
 func main() {
+	if err := appdata.Migrate(); err != nil {
+		fmt.Fprintln(os.Stderr, "StatHub: copy the earlier settings:", err)
+		os.Exit(1)
+	}
 	if err := runDesktop(); err != nil {
-		fmt.Fprintln(os.Stderr, "StatHop:", err)
+		fmt.Fprintln(os.Stderr, "StatHub:", err)
 		os.Exit(1)
 	}
 }
@@ -27,7 +32,7 @@ func runControlPanel(openBrowser func(string) error) error {
 	}
 	name, _ := os.Hostname()
 	if name == "" {
-		name = "StatHop"
+		name = "StatHub"
 	}
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()

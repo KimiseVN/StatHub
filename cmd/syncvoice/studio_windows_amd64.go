@@ -53,13 +53,13 @@ func studioPage(nonce string, english bool) string {
 		}
 		return string(data)
 	}
-	pages := read("layout.html") + read("sources.html") + read("alerts.html") + read("remote.html") + read("inbox.html") + read("settings.html")
+	pages := read("layout.html") + read("sources.html") + read("alerts.html") + read("remote.html") + read("inbox.html") + read("settings.html") + read("reader.html")
 	lang := "vi"
 	if english {
 		lang = "en"
 	}
 	page := strings.NewReplacer("__LANG__", lang, "__NONCE__", nonce, "__CSS__", ui.DesktopStyles()+read("devices.css")+read("pages.css")+read("desktop.css"),
-		"__PAGES__", pages+receiver.ShortcutGlyphs(), "__SETUP__", read("setup.html"), "__JS__", strings.Join([]string{read("language.js"), read("pages.js"), read("desktop.js"), read("utilities.js"), read("weather.js"), read("additional-ai.js"), read("transfers.js"), read("devices.js"), read("layout.js"), read("alerts.js"), read("remote.js"), read("settings.js")}, "\n")).Replace(read("devices.html"))
+		"__PAGES__", pages+receiver.ShortcutGlyphs(), "__SETUP__", read("setup.html"), "__JS__", strings.Join([]string{read("language.js"), read("pages.js"), read("desktop.js"), read("utilities.js"), read("weather.js"), read("additional-ai.js"), read("transfers.js"), read("devices.js"), read("reader.js"), read("layout.js"), read("alerts.js"), read("remote.js"), read("settings.js")}, "\n")).Replace(read("devices.html"))
 	icon := "data:image/png;base64," + base64.StdEncoding.EncodeToString(studioIconPNG)
 	preview := base64.StdEncoding.EncodeToString([]byte(receiver.DashboardPreview(nonce)))
 	providerIcon := func(provider string) string {
@@ -103,7 +103,7 @@ func (d *desktop) startStudio() {
 		s.unavailable()
 		return
 	}
-	s.pageFile = filepath.Join(dir, "SyncVoice", "studio-page")
+	s.pageFile = filepath.Join(dir, "StatHub", "studio-page")
 	s.page = "layout"
 	if saved, err := os.ReadFile(s.pageFile); err == nil && studioPageName(string(saved)) {
 		s.page = string(saved)
@@ -120,7 +120,7 @@ func (d *desktop) startStudio() {
 			}
 		})
 	})
-	if err = loader.CreateCoreWebView2EnvironmentWithOptions(s, loader.WithUserDataFolder(filepath.Join(dir, "SyncVoice", "WebView2"))); err != nil {
+	if err = loader.CreateCoreWebView2EnvironmentWithOptions(s, loader.WithUserDataFolder(filepath.Join(dir, "StatHub", "WebView2"))); err != nil {
 		s.unavailable()
 	}
 }
@@ -242,7 +242,7 @@ type studioAction struct {
 
 func studioPageName(page string) bool {
 	switch page {
-	case "layout", "sources", "alerts", "remote", "inbox", "devices", "settings":
+	case "layout", "sources", "alerts", "remote", "inbox", "devices", "settings", "reader":
 		return true
 	}
 	return false
@@ -313,8 +313,8 @@ func (s *studioView) unavailable() {
 	}
 	d := s.owner
 	s.notice.SetText(d.text(
-		"Không mở được StatHop. Kiểm tra Microsoft Edge WebView2 Runtime rồi thoát và mở lại ứng dụng.",
-		"StatHop couldn’t open. Check Microsoft Edge WebView2 Runtime, then quit and reopen the app.",
+		"Không mở được StatHub. Kiểm tra Microsoft Edge WebView2 Runtime rồi thoát và mở lại ứng dụng.",
+		"StatHub couldn’t open. Check Microsoft Edge WebView2 Runtime, then quit and reopen the app.",
 	))
 	s.host.SetVisible(false)
 	s.placeholder.SetVisible(true)
@@ -372,6 +372,14 @@ func (s *studioView) action(r studioAction) {
 		if r.Value == "full" || r.Value == "files" {
 			d.setPairFilesOnly(r.Value == "files")
 		}
+	case "pair-reach":
+		if r.Value == "home" || r.Value == "outside" {
+			d.setPairOutside(r.Value == "outside")
+		}
+	case "reader-layout":
+		if err := d.saveEReaderLayout(r.Value); err != nil {
+			s.feedback = err.Error()
+		}
 	case "revoke-all":
 		d.revokeAllPhones()
 	case "remote":
@@ -398,7 +406,7 @@ func (s *studioView) action(r studioAction) {
 			case "rename":
 				d.renameDevice(d.server, device)
 			case "disconnect":
-				if walk.MsgBox(d.window, "StatHop", d.text("Ngắt kết nối với "+device.Name(false)+"?", "Disconnect "+device.Name(true)+"?"), walk.MsgBoxYesNo|walk.MsgBoxIconQuestion) == walk.DlgCmdYes {
+				if walk.MsgBox(d.window, "StatHub", d.text("Ngắt kết nối với "+device.Name(false)+"?", "Disconnect "+device.Name(true)+"?"), walk.MsgBoxYesNo|walk.MsgBoxIconQuestion) == walk.DlgCmdYes {
 					d.disconnect(server, device.ID)
 				}
 			}
@@ -426,6 +434,9 @@ type studioState struct {
 	Page, Name, Version      string
 	English, Startup         bool
 	PairFilesOnly            bool
+	PairOutside, CanOutside  bool
+	Reader                   *receiver.EReaderLayout `json:",omitempty"` // when an e-reader is set up
+	ReaderSeen               *studioReader           `json:",omitempty"`
 	PairDigits, PairDevice   string
 	Options                  desktopOptions
 	Locked, Unlocking        bool
@@ -460,7 +471,15 @@ func (s *studioView) refresh() {
 		NoNetwork: d.dashboard.noNetwork}
 	state.Page, state.Name, state.Version = s.page, d.name, d.updateView.state.CurrentVersion
 	state.PairFilesOnly = d.pairFilesOnly
+	state.CanOutside = d.server != nil && d.server.Outside() != ""
+	state.PairOutside = state.CanOutside && d.pairOutside
 	state.Options, state.Unlocking = d.options, d.unlocking
+	if d.ereaderKey() != "" {
+		layout := d.ereaderLayout()
+		state.Reader = &layout
+		seen := d.ereaderStatus(time.Now())
+		state.ReaderSeen = &seen
+	}
 	if code := d.pairingCode; code.Digits != "" {
 		state.PairDigits, state.PairDevice = code.Digits, code.Device
 		if d.english {

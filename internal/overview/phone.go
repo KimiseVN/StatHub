@@ -46,6 +46,7 @@ type PhoneSensors struct {
 	GPUMemory         *PhoneSpace `json:"gpuMemory,omitempty"`
 	Temperature       *float64    `json:"temperature,omitempty"`
 	TemperatureSource string      `json:"temperatureSource,omitempty"`
+	GPUTemperature    *float64    `json:"gpuTemperature,omitempty"`
 	FanRPM            *float64    `json:"fanRPM,omitempty"`
 	FanSource         string      `json:"fanSource,omitempty"`
 	GPUReader         string      `json:"-"`

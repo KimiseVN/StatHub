@@ -22,7 +22,7 @@ const (
 	configVersion    = 1
 	configLimit      = 1 << 20
 	configBackups    = 5
-	configFileFilter = "StatHop (*.json)|*.json"
+	configFileFilter = "StatHub (*.json)|*.json"
 )
 
 // configFile is the settings file a person can move to another PC. It has no
@@ -97,7 +97,7 @@ type configAI struct {
 	NeedsKey bool   `json:"needsKey,omitempty"`
 }
 
-var errConfigFormat = errors.New("not a StatHop settings file")
+var errConfigFormat = errors.New("not a StatHub settings file")
 
 func (d *desktop) exportConfig(now time.Time) configFile {
 	o := &d.dashboard.overview
@@ -411,7 +411,7 @@ func (d *desktop) importAdditionalAI(sources []configAI, now time.Time) (needKey
 
 func configBackupDir() string {
 	if dir, err := os.UserConfigDir(); err == nil {
-		return filepath.Join(dir, "SyncVoice", "backups")
+		return filepath.Join(dir, "StatHub", "backups")
 	}
 	return ""
 }

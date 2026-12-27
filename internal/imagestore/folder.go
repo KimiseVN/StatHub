@@ -62,7 +62,7 @@ func ReceivingFolder(pictures string) string {
 	if info, err := os.Stat(previous); err == nil && info.IsDir() {
 		return previous
 	}
-	return filepath.Join(pictures, "StatHop")
+	return filepath.Join(pictures, "StatHub")
 }
 
 func OpenSettings(defaultFolder string) *Settings {
@@ -70,7 +70,7 @@ func OpenSettings(defaultFolder string) *Settings {
 	if err != nil {
 		config = ""
 	} else {
-		config = filepath.Join(config, "SyncVoice", "image-folder")
+		config = filepath.Join(config, "StatHub", "image-folder")
 	}
 	settings := loadSettings(config, defaultFolder)
 	if path, err := uploadDirectory(); err == nil {
@@ -147,7 +147,7 @@ func uploadDirectory() (string, error) {
 	if err != nil {
 		return "", err
 	}
-	return filepath.Join(cache, "SyncVoice", "uploads"), nil
+	return filepath.Join(cache, "StatHub", "uploads"), nil
 }
 
 func NewUpload() (*os.File, error) { return NewUploadFor(0, DefaultPolicy().ReserveMiB) }

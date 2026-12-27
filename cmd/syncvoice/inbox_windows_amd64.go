@@ -109,7 +109,7 @@ func (d *desktop) renderReceivedFilesLanguage() {
 func (d *desktop) restoreReceivedHistory(defaultFolder string) {
 	dir, err := os.UserConfigDir()
 	if err == nil {
-		err = d.receivedHistory.load(filepath.Join(dir, "SyncVoice", "received-files.json"), defaultFolder)
+		err = d.receivedHistory.load(filepath.Join(dir, "StatHub", "received-files.json"), defaultFolder)
 	}
 	d.showReceivedHistory(err)
 }

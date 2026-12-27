@@ -13,7 +13,7 @@ import (
 	"golang.org/x/sys/windows"
 )
 
-// The lock hides the StatHop window after the PC was idle for a while and asks
+// The lock hides the StatHub window after the PC was idle for a while and asks
 // for Windows Hello, a PIN or the Windows password. Phones keep working. It
 // keeps passers-by out; it does not protect files of the signed-in account.
 
@@ -90,7 +90,7 @@ func (d *desktop) unlock() {
 	if !d.locked {
 		return
 	}
-	d.verifyOwner(d.text("Mở khóa StatHop", "Unlock StatHop"), func(result ownerCheck) {
+	d.verifyOwner(d.text("Mở khóa StatHub", "Unlock StatHub"), func(result ownerCheck) {
 		if result == ownerVerified {
 			d.studio.feedback = ""
 			d.setLocked(false)
@@ -107,7 +107,7 @@ func (d *desktop) changeLock(value string) {
 	if err != nil || !slices.Contains(lockChoices, minutes) || minutes == d.options.LockMinutes {
 		return
 	}
-	d.verifyOwner(d.text("Xác nhận để đổi khóa cửa sổ StatHop", "Confirm the change to the StatHop window lock"), func(result ownerCheck) {
+	d.verifyOwner(d.text("Xác nhận để đổi khóa cửa sổ StatHub", "Confirm the change to the StatHub window lock"), func(result ownerCheck) {
 		if result != ownerVerified {
 			d.studio.feedback = d.ownerProblem(result)
 			return
@@ -248,7 +248,7 @@ type credUIInfo struct {
 }
 
 // askWindowsPassword is for PCs without a PIN. Windows shows the prompt and
-// checks the password; StatHop clears its copy right away.
+// checks the password; StatHub clears its copy right away.
 func askWindowsPassword(window uintptr, message string) ownerCheck {
 	owner, err := windows.GetCurrentProcessToken().GetTokenUser()
 	if err != nil {
@@ -259,7 +259,7 @@ func askWindowsPassword(window uintptr, message string) ownerCheck {
 		errCancelled         = 1223
 		accountRestriction   = windows.ERROR_ACCOUNT_RESTRICTION
 	)
-	info := credUIInfo{parent: window, message: windows.StringToUTF16Ptr(message), caption: windows.StringToUTF16Ptr("StatHop")}
+	info := credUIInfo{parent: window, message: windows.StringToUTF16Ptr(message), caption: windows.StringToUTF16Ptr("StatHub")}
 	info.size = uint32(unsafe.Sizeof(info))
 	var problem uintptr
 	for range 3 {

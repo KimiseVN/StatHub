@@ -58,7 +58,7 @@ func OpenRememberedPhones() (*RememberedPhones, error) {
 	if err != nil {
 		return nil, err
 	}
-	return openRememberedPhones(filepath.Join(dir, "SyncVoice", "remembered-phones.json"))
+	return openRememberedPhones(filepath.Join(dir, "StatHub", "remembered-phones.json"))
 }
 
 func openRememberedPhones(path string) (*RememberedPhones, error) {

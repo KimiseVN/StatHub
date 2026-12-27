@@ -55,7 +55,7 @@ func OpenWindowsFilter() *WindowsFilter {
 		filter.configErr, filter.problem = err, err
 		return filter
 	}
-	dir := filepath.Join(root, "SyncVoice")
+	dir := filepath.Join(root, "StatHub")
 	filter.path = filepath.Join(dir, "dns-allowlist.txt")
 	filter.automaticPath = filepath.Join(dir, "dns-automatic.txt")
 	filter.allowed, filter.loadErr = readAllowlist(filter.path)

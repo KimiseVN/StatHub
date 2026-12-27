@@ -48,7 +48,7 @@ type studioUtilityView struct {
 
 func utilitySettingsPath() string {
 	if dir, err := os.UserConfigDir(); err == nil {
-		return filepath.Join(dir, "SyncVoice", "overview-utilities.json")
+		return filepath.Join(dir, "StatHub", "overview-utilities.json")
 	}
 	return ""
 }

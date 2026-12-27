@@ -12,7 +12,7 @@ param(
 $ErrorActionPreference = 'Stop'
 $PSNativeCommandUseErrorActionPreference = $true
 $platforms = @{
-    'windows-x64' = @('windows', 'amd64', 'StatHop.exe')
+    'windows-x64' = @('windows', 'amd64', 'StatHub.exe')
     'macos-x64'   = @('darwin', 'amd64', 'syncvoice')
     'macos-arm64' = @('darwin', 'arm64', 'syncvoice')
     'linux-x64'   = @('linux', 'amd64', 'syncvoice')
@@ -54,14 +54,14 @@ try {
     $executable = "$buildDir/$fileName"
     $package = $executable
     if ($goOS -eq 'darwin') {
-        $package = "$buildDir/StatHop.app"
+        $package = "$buildDir/StatHub.app"
         $executable = "$package/Contents/MacOS/$fileName"
         New-Item -ItemType Directory -Path "$package/Contents/MacOS" -Force | Out-Null
         $bundleVersion = $Version.Substring(1).Split('-')[0]
         (Get-Content -LiteralPath 'scripts/macos/Info.plist' -Raw).Replace('@VERSION@', $bundleVersion) |
             Set-Content -LiteralPath "$package/Contents/Info.plist" -Encoding utf8
         $resources = (New-Item -ItemType Directory -Path "$package/Contents/Resources" -Force).FullName
-        Copy-Item -LiteralPath 'scripts/macos/StatHop.icns' -Destination $resources
+        Copy-Item -LiteralPath 'scripts/macos/StatHub.icns' -Destination $resources
     }
     & $Go build -trimpath -buildvcs=false -ldflags $linkFlags -o $executable ./cmd/syncvoice
 
@@ -110,6 +110,11 @@ try {
         (Get-Content -LiteralPath 'internal/receiver/web/vendor/js-sha256-0.11.1/LICENSE.txt' -Raw)
         ''
     )
+    $scanNotices = @(
+        '=== jsQR 1.4.0 / LICENSE ==='
+        (Get-Content -LiteralPath 'internal/receiver/web/vendor/jsqr-1.4.0/LICENSE' -Raw)
+        ''
+    )
     $dnsNotice = Get-Content -LiteralPath 'internal/adblock/ADAWAY-NOTICE.txt' -Raw
     $signingNotice = @(
         '=== TweetNaCl.js 1.0.3 / LICENSE ==='
@@ -122,9 +127,9 @@ try {
         Get-Content -LiteralPath $file.FullName -Raw
         ''
     }
-    ($content + $vendorNotices + $scannerNotices + $ocrNotices + $hashNotices + $dnsNotice + $signingNotice) | Set-Content -LiteralPath $notices -Encoding utf8
+    ($content + $vendorNotices + $scannerNotices + $ocrNotices + $hashNotices + $scanNotices + $dnsNotice + $signingNotice) | Set-Content -LiteralPath $notices -Encoding utf8
 
-    $archive = "dist/StatHop-$Version-$Target.zip"
+    $archive = "dist/StatHub-$Version-$Target.zip"
     # Stage the public guides separately so local drafts stay out of the ZIP.
     $stagingRoot = (New-Item -ItemType Directory -Path '.build/package-docs' -Force).FullName
     $staging = New-Item -ItemType Directory -Path (Join-Path $stagingRoot ([Guid]::NewGuid().ToString('N')))

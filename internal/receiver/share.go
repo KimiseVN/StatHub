@@ -49,6 +49,9 @@ func (s *Server) makeShareLink(w http.ResponseWriter, r *http.Request) {
 	if s.numeric != "" {
 		android = "http://" + s.numeric
 	}
+	if outside, ok := outsideAddress(r); ok {
+		base, android = "http://"+outside, "http://"+outside
+	}
 	writeJSON(w, http.StatusOK, map[string]string{
 		"url":           base + "/api/share",
 		"authorization": "Bearer " + phone.share.token,
@@ -151,7 +154,7 @@ var shareMessages = map[string][2]string{
 	},
 	string(Blocked): {
 		"Hãy kiểm tra quyền hoặc trạng thái nhập liệu trên máy tính rồi gửi lại.",
-		"Check StatHop’s typing permission or status on your computer, then retry.",
+		"Check StatHub’s typing permission or status on your computer, then retry.",
 	},
 	string(Uncertain): {
 		"Máy tính có thể đã chèn một phần. Kiểm tra ô nhập trước khi gửi tiếp.",

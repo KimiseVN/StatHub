@@ -105,7 +105,7 @@ type overviewVPSSettings struct {
 
 func overviewVPSPath() string {
 	if dir, err := os.UserConfigDir(); err == nil {
-		return filepath.Join(dir, "SyncVoice", "vmass-vps.json")
+		return filepath.Join(dir, "StatHub", "vmass-vps.json")
 	}
 	return ""
 }
@@ -399,7 +399,7 @@ func (d *desktop) renderOverviewVPS(now time.Time) {
 func (d *desktop) overviewVPSConnectionError(connection overview.VPSConnection, err error) string {
 	switch {
 	case connection.LocalPort != 0:
-		return d.text("Kiểm tra đường chuyển tiếp trên PC. Dùng chế độ SSH để StatHop tự kết nối khi mở lại.", "Check the local tunnel. Use SSH mode to let StatHop reconnect on launch.")
+		return d.text("Kiểm tra đường chuyển tiếp trên PC. Dùng chế độ SSH để StatHub tự kết nối khi mở lại.", "Check the local tunnel. Use SSH mode to let StatHub reconnect on launch.")
 	case errors.Is(err, overview.ErrVPSNoSSH):
 		return d.text("Cài OpenSSH Client trong Tính năng tùy chọn của Windows.", "Install OpenSSH Client from Windows Optional Features.")
 	case errors.Is(err, overview.ErrVPSSSHHostKey):
