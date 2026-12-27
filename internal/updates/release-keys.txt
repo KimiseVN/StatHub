@@ -1,2 +1,3 @@
 # Public keys that may sign StatHub releases, one on each line.
 # Create one with: stathub-release key
+LZ2k7JIXbxzc4C/SkJejUyGC1ZqyzacVK0aWfxipZHg=
